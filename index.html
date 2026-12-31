@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027年あなたに聴いて欲しいアイドルソング診断</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-paper: #fff9fc;
+      --card-bg: rgba(255, 255, 255, 0.94);
+      --text-main: #2d2622;
+      --text-sub: #6b615b;
+      --border-soft: #f3dce7;
+      --accent: #ff4fa3;
+      --accent-2: #ffb703;
+      --accent-3: #4cc9f0;
+      --shadow-soft: 0 16px 40px rgba(255, 79, 163, 0.12), 0 4px 12px rgba(45, 38, 34, 0.05);
+      --radius-lg: 28px;
+      --radius-md: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg-paper);
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(255, 182, 217, 0.45) 0%, transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(162, 226, 255, 0.42) 0%, transparent 40%),
+        radial-gradient(circle at 82% 85%, rgba(255, 232, 156, 0.42) 0%, transparent 44%),
+        radial-gradient(circle at 15% 82%, rgba(255, 198, 224, 0.35) 0%, transparent 42%),
+        radial-gradient(rgba(255, 122, 182, 0.22) 1.2px, transparent 1.2px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 24px 24px;
+      background-attachment: fixed;
+      color: var(--text-main);
+      font-family: 'Zen Kaku Gothic New', 'Noto Sans JP', sans-serif;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 20px 16px 56px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .screen {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      justify-content: center;
+      animation: fadeIn 0.45s ease;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .paper-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(8px);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+      padding: 32px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .paper-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 7px;
+      background: linear-gradient(90deg, #ff6bb5 0%, #ffb703 50%, #4cc9f0 100%);
+    }
+
+    @media (min-width: 600px) {
+      .paper-card {
+        padding: 46px 42px;
+      }
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 15px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      background: linear-gradient(135deg, #fff0f7 0%, #fff8e1 100%);
+      border: 1px solid #ffd1e6;
+      color: #d63384;
+      margin-bottom: 18px;
+    }
+
+    h1.hero-title {
+      font-size: clamp(1.65rem, 4.8vw, 2.35rem);
+      font-weight: 900;
+      line-height: 1.38;
+      letter-spacing: -0.01em;
+      margin-bottom: 16px;
+    }
+
+    .cover-card {
+      text-align: center;
+      padding: 52px 26px 44px;
+    }
+
+    @media (min-width: 600px) {
+      .cover-card {
+        padding: 64px 48px 54px;
+      }
+    }
+
+    .cover-sparkles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .sparkle {
+      position: absolute;
+      font-size: 1.25rem;
+      opacity: 0.85;
+      animation: floatSparkle 3.6s ease-in-out infinite;
+    }
+
+    .sparkle.s1 { top: 18px; left: 22px; color: #ff6bb5; animation-delay: 0s; }
+    .sparkle.s2 { top: 26px; right: 26px; color: #ffb703; font-size: 1.45rem; animation-delay: 0.9s; }
+    .sparkle.s3 { bottom: 26px; left: 28px; color: #4cc9f0; font-size: 1.15rem; animation-delay: 1.7s; }
+    .sparkle.s4 { bottom: 22px; right: 24px; color: #ff85a2; font-size: 1.3rem; animation-delay: 0.5s; }
+
+    @keyframes floatSparkle {
+      0%, 100% { transform: translateY(0) scale(1); opacity: 0.75; }
+      50% { transform: translateY(-6px) scale(1.12); opacity: 1; }
+    }
+
+    .cover-title {
+      background: linear-gradient(135deg, #ff3d9a 0%, #ff7b54 55%, #f59f00 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 34px;
+      filter: drop-shadow(0 2px 6px rgba(255, 79, 163, 0.14));
+    }
+
+    .lead-text {
+      color: var(--text-sub);
+      font-size: 0.98rem;
+      line-height: 1.85;
+      margin-bottom: 24px;
+    }
+
+    .intro-body {
+      font-size: 1rem;
+      line-height: 1.98;
+      color: var(--text-main);
+      margin-bottom: 30px;
+      white-space: pre-line;
+    }
+
+    .intro-highlight {
+      display: block;
+      margin-top: 22px;
+      font-size: clamp(1.22rem, 3.8vw, 1.54rem);
+      font-weight: 900;
+      line-height: 1.65;
+      letter-spacing: 0.01em;
+      color: #c22575;
+    }
+
+    .intro-marker {
+      background: linear-gradient(transparent 58%, rgba(255, 214, 102, 0.72) 58%);
+      padding: 0 4px;
+      border-radius: 4px;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 16px 24px;
+      border-radius: 999px;
+      border: none;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, opacity 0.16s ease;
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #ff4fa3 0%, #ff7b54 100%);
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(255, 79, 163, 0.3);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.94;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(255, 79, 163, 0.38);
+    }
+
+    .btn-secondary {
+      background: #fff5fa;
+      color: #c22575;
+      border: 1.5px solid #ffd1e6;
+    }
+
+    .btn-secondary:hover {
+      background: #ffe8f3;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg-paper);
+      background-image: radial-gradient(#e5dcd0 0.9px, transparent 0.9px);
+      background-size: 20px 20px;
+      color: var(--text-main);
+      font-family: 'Zen Kaku Gothic New', 'Noto Sans JP', sans-serif;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 20px 16px 56px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .screen {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      justify-content: center;
+      animation: fadeIn 0.45s ease;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .paper-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+      padding: 32px 24px;
+    }
+
+    @media (min-width: 600px) {
+      .paper-card {
+        padding: 44px 40px;
+      }
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      background: #f5eee6;
+      color: var(--text-sub);
+      margin-bottom: 16px;
+    }
+
+    h1.hero-title {
+      font-size: clamp(1.65rem, 4.8vw, 2.35rem);
+      font-weight: 900;
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+      margin-bottom: 16px;
+    }
+
+    .lead-text {
+      color: var(--text-sub);
+      font-size: 0.98rem;
+      line-height: 1.85;
+      margin-bottom: 24px;
+    }
+
+    .intro-body {
+      font-size: 1rem;
+      line-height: 1.95;
+      color: var(--text-main);
+      margin-bottom: 28px;
+      white-space: pre-line;
+    }
+
+    .intro-highlight {
+      display: block;
+      margin-top: 20px;
+      font-size: clamp(1.22rem, 3.8vw, 1.52rem);
+      font-weight: 900;
+      line-height: 1.55;
+      letter-spacing: 0.01em;
+      color: var(--text-main);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 16px 24px;
+      border-radius: 999px;
+      border: none;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, opacity 0.16s ease;
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--text-main);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(45, 38, 34, 0.18);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: #f5eee6;
+      color: var(--text-main);
+      border: 1px solid var(--border-soft);
+    }
+
+    .btn-secondary:hover {
+      background: #ede4d9;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    @media (min-width: 520px) {
+      .btn-row {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .home-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .meta-pill {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #fbf5ec;
+      border: 1px solid var(--border-soft);
+      color: var(--text-sub);
+    }
+
+    /* Quiz */
+    .quiz-progress-wrap {
+      margin-bottom: 20px;
+    }
+
+    .quiz-progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-sub);
+      margin-bottom: 8px;
+    }
+
+    .quiz-progress-bar {
+      height: 8px;
+      background: #efe7dc;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .quiz-progress-fill {
+      height: 100%;
+      width: 10%;
+      background: var(--text-main);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .quiz-question {
+      font-size: clamp(1.18rem, 3.6vw, 1.45rem);
+      font-weight: 900;
+      line-height: 1.5;
+      margin-bottom: 22px;
+    }
+
+    .options-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .option-btn {
+      text-align: left;
+      width: 100%;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-soft);
+      background: #fffdfb;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 700;
+      line-height: 1.5;
+      cursor: pointer;
+      transition: border-color 0.16s ease, background 0.16s ease, transform 0.12s ease;
+    }
+
+    .option-btn:hover {
+      border-color: var(--text-main);
+      background: #f9f3eb;
+      transform: translateY(-1px);
+    }
+
+    .quiz-nav {
+      margin-top: 20px;
+      display: flex;
+      justify-content: flex-start;
+    }
+
+    .text-btn {
+      background: none;
+      border: none;
+      color: var(--text-sub);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 6px 4px;
+    }
+
+    .text-btn:hover {
+      color: var(--text-main);
+      text-decoration: underline;
+    }
+
+    /* Loading */
+    .loading-card {
+      text-align: center;
+      padding: 48px 28px;
+    }
+
+    .loading-count {
+      font-size: clamp(2.4rem, 7vw, 3.4rem);
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      color: var(--text-main);
+      margin-bottom: 28px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .loading-message {
+      max-width: 640px;
+      margin: 0 auto;
+      font-size: clamp(0.92rem, 2.4vw, 0.98rem);
+      line-height: 2.15;
+      color: var(--text-main);
+      text-align: left;
+    }
+
+    @media (min-width: 600px) {
+      .loading-message {
+        text-align: center;
+      }
+    }
+
+    /* Result (Liner Note) */
+    #screen-result {
+      justify-content: flex-start;
+    }
+
+    .result-hero {
+      border-radius: var(--radius-lg);
+      padding: 36px 26px 32px;
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 20px;
+      box-shadow: 0 14px 30px rgba(45, 38, 34, 0.14);
+    }
+
+    .result-hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.34) 100%);
+      pointer-events: none;
+    }
+
+    .result-hero-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .result-lead {
+      font-size: 0.88rem;
+      font-weight: 700;
+      opacity: 0.94;
+      margin-bottom: 10px;
+    }
+
+    .result-category {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.24);
+      backdrop-filter: blur(6px);
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .result-title {
+      font-size: clamp(1.55rem, 5vw, 2.25rem);
+      font-weight: 900;
+      line-height: 1.3;
+      margin-bottom: 8px;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.18);
+    }
+
+    .result-artist {
+      font-size: 1.08rem;
+      font-weight: 700;
+      opacity: 0.96;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+
+    .liner-section {
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 26px 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    @media (min-width: 600px) {
+      .liner-section {
+        padding: 32px 32px;
+      }
+    }
+
+    .section-label {
+      font-size: 0.8rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      color: var(--text-sub);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-label::before {
+      content: "";
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .liner-comment {
+      font-size: 0.99rem;
+      line-height: 1.92;
+      white-space: pre-line;
+      color: var(--text-main);
+    }
+
+    .video-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .video-card {
+      background: #fbf8f3;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .video-label {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--border-soft);
+      color: var(--text-main);
+      margin-bottom: 10px;
+    }
+
+    .video-note {
+      font-size: 0.94rem;
+      line-height: 1.82;
+      white-space: pre-line;
+      color: var(--text-main);
+      margin-bottom: 14px;
+    }
+
+    .video-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 18px;
+      border-radius: 999px;
+      background: var(--text-main);
+      color: #fff;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+
+    .video-link:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    /* Catalog screen */
+    #screen-catalog {
+      justify-content: flex-start;
+    }
+
+    .catalog-header {
+      margin-bottom: 18px;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 20px;
+    }
+
+    .filter-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: #fff;
+      color: var(--text-sub);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--text-main);
+      color: #fff;
+      border-color: var(--text-main);
+    }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    @media (min-width: 560px) {
+      .catalog-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .catalog-item {
+      text-align: left;
+      background: #fff;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--text-main);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      border-left: 6px solid var(--item-color, #ff4fa3);
+    }
+
+    .catalog-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(45, 38, 34, 0.08);
+    }
+
+    .catalog-item-cat {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-sub);
+      margin-bottom: 4px;
+    }
+
+    .catalog-item-title {
+      font-size: 1rem;
+      font-weight: 900;
+      line-height: 1.35;
+      margin-bottom: 2px;
+    }
+
+    .catalog-item-artist {
+      font-size: 0.84rem;
+      color: var(--text-sub);
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-wrap">
+    <!-- Cover -->
+    <section id="screen-cover" class="screen active">
+      <div class="paper-card cover-card">
+        <div class="cover-sparkles" aria-hidden="true">
+          <span class="sparkle s1">✦</span>
+          <span class="sparkle s2">✧</span>
+          <span class="sparkle s3">✦</span>
+          <span class="sparkle s4">✧</span>
+        </div>
+        <span class="badge">アイドル好き芸大生による冬休みの自由工作</span>
+        <h1 class="hero-title cover-title">2027年あなたに聴いて欲しい<br />アイドルソング診断</h1>
+        <button class="btn btn-primary" onclick="goScreen('screen-intro-1')" style="background:#2d2622; color:#fff; box-shadow:0 10px 24px rgba(45,38,34,0.22);">つぎへ →</button>
+      </div>
+    </section>
+
+    <!-- Intro 1 -->
+    <section id="screen-intro-1" class="screen">
+      <div class="paper-card">
+        <span class="badge">はじめに (1/2)</span>
+        <p class="intro-body">アイドルってかわいい、かっこいいだけじゃないんです。
+頑張りたい時に背中を押してくれたり、
+頑張れないって時は寄り添ってくれたり、
+オタクと呼ばれる人のためだけの特別なものじゃなくて、
+ただ日常を生きるみんなのための存在なんです。
+それを一人でも多くの人にわかって欲しくて、<span class="intro-highlight"><span class="intro-marker">あなたにぴったりの1曲が見つかる</span><br /><span class="intro-marker">アイドルソング診断作りました。</span></span></p>
+        <button class="btn btn-primary" onclick="goScreen('screen-intro-2')">つぎへ →</button>
+      </div>
+    </section>
+
+    <!-- Intro 2 -->
+    <section id="screen-intro-2" class="screen">
+      <div class="paper-card">
+        <span class="badge">はじめに (2/2)</span>
+        <p class="intro-body">日本を中心に活動する50組のアイドルグループの楽曲の中から、ソロ曲やユニット曲、コラボ曲なども含めた計60曲がもとになっています。
+10個の質問から、今のあなたの気分や心に重なる1曲を探してみましょう。
+
+製作者の好みに偏った内容ではあるかと思いますが、
+持っているアイドルの知識をフル稼働させて作りました。
+温かい目で見ていただけると幸いです。</p>
+        <button class="btn btn-primary" onclick="goScreen('screen-home')">ホームへ進む →</button>
+      </div>
+    </section>
+
+    <!-- Home -->
+    <section id="screen-home" class="screen">
+      <div class="paper-card">
+        <span class="badge">2027 IDOL SONG DIAGNOSIS</span>
+        <h1 class="hero-title">2027年あなたに聴いて欲しい<br />アイドルソング診断</h1>
+        <p class="lead-text">10の質問に答えるだけで、全60曲の中から今のあなたにぴったりな1曲と、熱い解説＆おすすめ映像をお届けします。</p>
+        <div class="home-meta">
+          <span class="meta-pill">全60曲収録</span>
+          <span class="meta-pill">所要時間 約1分</span>
+          <span class="meta-pill">全10問</span>
+        </div>
+        <button class="btn btn-primary" onclick="startQuiz()">診断をはじめる</button>
+        <div style="margin-top:12px;">
+          <button class="btn btn-secondary" onclick="openCatalog()">全60曲の一覧を見る</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quiz -->
+    <section id="screen-quiz" class="screen">
+      <div class="paper-card">
+        <div class="quiz-progress-wrap">
+          <div class="quiz-progress-label">
+            <span id="quiz-step-text">Q1 / 10</span>
+            <span id="quiz-percent-text">10%</span>
+          </div>
+          <div class="quiz-progress-bar">
+            <div id="quiz-progress-fill" class="quiz-progress-fill"></div>
+          </div>
+        </div>
+        <h2 id="quiz-question" class="quiz-question"></h2>
+        <div id="quiz-options" class="options-list"></div>
+        <div class="quiz-nav">
+          <button id="quiz-back-btn" class="text-btn" onclick="prevQuestion()">← ひとつ前の質問に戻る</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Loading -->
+    <section id="screen-loading" class="screen">
+      <div class="paper-card loading-card">
+        <div id="loading-count" class="loading-count">0%</div>
+        <p class="loading-message">ライブに行ったり、グッズを買うことだけが推し活ではありません。<br />グループについて詳しくはないけれど、決まった曲を何度も聴いてしまう。<br />SNSで見かけるといつもいいねをしてしまう。<br />そんな些細な行動だって、立派な”推し活”だと私は思います。<br />この診断で出会った曲やアイドルがあなたの人生のちょっとした彩りになりますように。</p>
+      </div>
+    </section>
+
+    <!-- Result -->
+    <section id="screen-result" class="screen">
+      <div id="result-hero" class="result-hero">
+        <div class="result-hero-inner">
+          <p class="result-lead">あなたにぴったりな1曲は…</p>
+          <span id="result-category" class="result-category"></span>
+          <h1 id="result-title" class="result-title"></h1>
+          <p id="result-artist" class="result-artist"></p>
+        </div>
+      </div>
+
+      <div class="liner-section">
+        <div class="section-label">曲の解説</div>
+        <p id="result-comment" class="liner-comment"></p>
+      </div>
+
+      <div class="liner-section">
+        <div class="section-label">おすすめ映像・YouTubeリンク</div>
+        <div id="result-videos" class="video-list"></div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="startQuiz()">もう一度診断する</button>
+        <button class="btn btn-secondary" onclick="openCatalog()">他の曲も見てみる</button>
+      </div>
+    </section>
+
+    <!-- Catalog -->
+    <section id="screen-catalog" class="screen">
+      <div class="paper-card catalog-header">
+        <span class="badge">ALL 60 SONGS</span>
+        <h2 style="font-size:1.5rem; font-weight:900; margin-bottom:6px;">全60曲ラインナップ</h2>
+        <p class="lead-text" style="margin-bottom:14px;">気になる曲をタップすると、解説とおすすめ映像のページが開きます。</p>
+        <a
+          href="https://open.spotify.com/playlist/3uay1tgjkN5VDbQJWekSCu?si=7lKt8R3sRdqCGiVm3tPfnw&utm_source=copy-link&pi=DUU0HMOHR8ucW"
+          target="_blank"
+          rel="noopener noreferrer"
+          style="
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin: 0 0 18px;
+            padding: 12px 24px;
+            background-color: #1DB954;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 0.95rem;
+            border-radius: 9999px;
+            text-decoration: none;
+            box-shadow: 0 4px 12px rgba(29, 185, 84, 0.25);
+            transition: transform 0.2s ease, opacity 0.2s ease;
+          "
+          onmouseover="this.style.opacity='0.9'; this.style.transform='translateY(-1px)';"
+          onmouseout="this.style.opacity='1'; this.style.transform='translateY(0)';"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
+          </svg>
+          <span>Spotifyで全60曲のプレイリストを聴く</span>
+        </a>
+        <div id="filter-row" class="filter-row"></div>
+        <div id="catalog-grid" class="catalog-grid"></div>
+        <button class="btn btn-primary" onclick="startQuiz()">診断をはじめる</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const SONGS = [{"id": 1, "title": "初恋サイダー", "artist": "Buono!", "category": "女性アイドル", "colors": ["#ff4fa3", "#ffd166"], "tags": ["pop", "cheer", "cute", "classic"], "comment": "平成の王道アイドルソング。恋は待ってるだけじゃ始まんない！私のこの気持ちあなたに教えてあげるの！という強気な女の子を描いた一曲。恋するドキドキやワクワクを感じられる軽快なメロディーが特徴です。いつまでも様々なアイドルに歌い継いでいって欲しいです。", "videos": [{"label": "MV", "url": "https://youtu.be/JmTA0mPjnwE?si=h6fXSsoSbHYzegUc", "note": "ショッキングピンクの衣装が平成とハロプロを感じてとても良い！！"}, {"label": "ファーストテイク", "url": "https://youtu.be/cz6sVjhfDsI?si=f4WyaOWwk033UfsV", "note": "ラスサビ前の愛理ちゃんの一言に全オタク涙腺崩壊。愛理ちゃん本当は一度このファーストテイクのオファー断ったらしいんです。でも3人で歌った大切な曲をもっとたくさんの人に知ってもらうためにこうして歌ってくれたんです。涙止まんない。"}]}, {"id": 2, "title": "最強の推し！", "artist": "鈴木愛理", "category": "ソロ曲", "colors": ["#ff7aa2", "#ffca3a"], "tags": ["pop", "cute", "cheer", "solo"], "comment": "最強のアイドル鈴木愛理ちゃんがオタク目線で推しへの愛を歌った一曲！！「あなたの存在が世界を照らしていくの」本当にその通り！！推しだけじゃなく、何か夢中なものがある人にぜひ聴いて欲しいです。", "videos": [{"label": "MV", "url": "https://youtu.be/k8YRcE6BPNY?si=tJPEgF-sn5nPtw_1", "note": "愛理ちゃんが七変化してます。表情がコロコロ変わってひたすら可愛いし、なんかもうずっとそのお言葉そのままお返しします！！って感じです。みんなで推しの日制定しましょう。"}, {"label": "ダンスビデオ", "url": "https://youtu.be/JfOVit3fRlY?si=GYFzZBom0ZSbZUqz", "note": "スリッパぶっ飛ばして全力でぷりぷり踊ってくれてます。可愛すぎるので心臓持ってかれないように気をつけてください。"}]}, {"id": 3, "title": "「ひとりで生きられそう」ってそれってねえ、褒めているの？", "artist": "Juice=Juice", "category": "女性アイドル", "colors": ["#9b5de5", "#f15bb5"], "tags": ["cool", "empathy", "strong", "female"], "comment": "ひとりでなんでもできて、ひとりでどこでも行ける自立型タイプの人に聴いて欲しいです。ひとりで色々できるとたまに虚しくなったり、周りからとやかく言われることもありますが、この曲を聴くとそんな自分を誇りに思えます。カラオケで歌うのもすっごい楽しいです。", "videos": [{"label": "MV", "url": "https://youtu.be/yiYr2-6LtcU?si=NxB63k2qtSh4lnb4", "note": "サムネの宮本佳林ちゃんのキュルキュルのお目目と曲の強気な女性像のギャップが良いのですよ。"}, {"label": "ライブ（コール・熱気）", "url": "https://youtu.be/8vxfT-NNV1E?si=nV7JBwhXelxJAY7B", "note": "ハロプログループはとりあえずライブ映像観ておいたら間違いありません。コールとともにライブの熱を存分に感じたい人はこっち。"}, {"label": "ライブ（歌声）", "url": "https://youtu.be/UCacRPyEV9A?si=8C54dRbug_Kj4f09", "note": "メンバーの声をしっかり味わいたい人はこっち。"}]}, {"id": 4, "title": "好きish", "artist": "AKB48", "category": "女性アイドル", "colors": ["#ff4d6d", "#ff8fa3"], "tags": ["pop", "cute", "love", "female"], "comment": "好きishって何？ってかんじかもしれませんがしのごの言わずにとりあえずMV見てください、ほんとみんなかわいすぎて見終わる頃にはAKBのことマジで好きish〜〜！！！ってなるんで。恋や推し活など何かに夢中になっている人の溢れる好きの気持ちを代弁してくれる一曲。好きだあああってが気持ちをぶち上げたい時にぜひ！！", "videos": [{"label": "MV", "url": "https://youtu.be/IT2X9ZtjHoI?si=cNiu0BW-d2PZiNTS", "note": "セットのギラギラ感やスカートの丈感、ポップなメロディーから黄金期のAKBも令和のAKBどちらも感じられます。とりあえずサムネのいとももの激強顔面に殴られてください。"}, {"label": "その他のおすすめ", "url": "https://youtu.be/Aw2NpveLOFs?si=ENT_jnJo4yYcwp14", "note": "私がいともも推しなことが丸わかりですね。でも「名残り桜」の良さはいとももがセンターってだけじゃないんです。本当に秋元先生作詞の卒業曲ってほんと全部良いんです。今年の春ぜひ聴いてください。"}]}, {"id": 5, "title": "花は誰のもの？", "artist": "STU48", "category": "女性アイドル", "colors": ["#00b4d8", "#90e0ef"], "tags": ["emotional", "message", "calm", "female"], "comment": "この曲を世界中の人に聴かせたら世界平和も夢じゃないんじゃないかと私は思います。「もしこの世界から国境が消えたら争うことなんかなくなるのに」という歌詞や切ないメロディーが心に刺さる一曲です。", "videos": [{"label": "MV", "url": "https://youtu.be/7s8Bo16c8o8?si=VHnVUBzS3XI2btFR", "note": "STUさんのMVに映る瀬戸内の自然って本当に綺麗なんです。"}, {"label": "ダンスリリックビデオ", "url": "https://youtu.be/Z5zwa62msWc?si=d0VAo1eyPOFpbV4l", "note": "ミュージカルのような歌詞を全身で体現する力強いパフォーマンスに心打たれます！"}]}, {"id": 6, "title": "きっかけ", "artist": "乃木坂46", "category": "女性アイドル", "colors": ["#7b2cbf", "#c77dff"], "tags": ["emotional", "cheer", "calm", "classic"], "comment": "大きな決断をする時、そっと乃木坂46が寄り添ってくれる一曲になっています。ラスサビのところで一度静かになってぐああああってもる上がっていくところがあるんですけど、そこでよしっ！いくぞ！気合いが入るんです。この曲があれば何度立ち止まってもまた立ち上がれる気がして、私のお守りのような曲です。", "videos": [{"label": "MV", "url": "https://youtu.be/6W8mmtgeOzY?si=xtAerfsEv16tLmr7", "note": "乃木坂46時間テレビっていう配信があって、その時の映像がMVになってます。今はもう卒業してしまったメンバーが大量に映っててなんかもう泣いちゃう。"}, {"label": "ファーストテイク", "url": "https://youtu.be/g0reB9P3fjw?si=tMMjycxW-qP0PBUE", "note": "さくちゃん一人で頑張ってます。加入してすぐにセンターを経験したさくちゃん。まだまだ不安なこともあるけれど、この場所に立っていたいんだ。そんな決意を感じます。"}]}, {"id": 7, "title": "1・2・3", "artist": "からあげ姉妹", "category": "コラボ", "colors": ["#ffbe0b", "#fb5607"], "tags": ["pop", "fun", "cheer", "collab"], "comment": "アニメポケモンの主題歌でそらるさんとまふまふさんの曲を歌い継ぐかたちで乃木坂46の松村沙友理ちゃんと生田絵梨花ちゃんが歌っています。何も考えず少年少女に戻って冒険に出かけたくなる、ワクワクしてキャッチーな曲になっています。", "videos": [{"label": "MV", "url": "https://youtu.be/ThUatkJODZM?si=9Rtzk19nnP1pqk4G", "note": "遊園地の中でピカチュウ探してます。探検隊衣装の二人がピカチュウを超える可愛さで眼福です。"}, {"label": "その他の曲", "url": "https://youtu.be/Mgck1_FCww4?si=MsRlWGm6G56zV3Vu", "note": "からあげ姉妹の原点です。深い意味がありそうで特に意味のない内容になっています。この曲の一番面白いとこは二人の好物を言っていくだけのコールが存在することです。あとそのコールを一芸として披露しようとするも、緊張でうまく行かない矢久保美緒もぜひ調べてみてください。焼きそばパン！！"}]}, {"id": 8, "title": "サイレントマジョリティー", "artist": "欅坂46", "category": "女性アイドル", "colors": ["#2d6a4f", "#52b788"], "tags": ["cool", "message", "strong", "classic"], "comment": "私の人生の一曲です。「君は君らしく生きていく自由があるんだ」わかっていても自信が持てなかったり、何かに屈してしまうことが人生にはあります。でもこの曲を聴くと自然と背筋が伸びて、私のままで生きていこうって、堂々としていようって思えるんです。欅坂にはたくさん好きな曲がありますが、最終的に人に勧めてしまうのはこの曲です。", "videos": [{"label": "MV", "url": "https://youtu.be/DeGkiItB9d8?si=uOATfVAQEpZ_8Kr6", "note": "これまで再生されてきた2億回にいろんな人のいろんな孤独があるのかもなんて思います。でもこのMVを開けば背中を推してくれる21人がいるからまた私らしく歩き出そうと思えるんです。これからもずっといろんな人に聴き続けられる曲でありますように。\nこれは余談ですが、このMV元々はfull verでの公開は期間限定だったんです。なので今もその名残りとして概要欄に期間限定公開の文字が残っているんです。"}, {"label": "その他の曲", "url": "https://youtu.be/yT5S7Cy5cCE?si=1pwS_745UTJmzZ9u", "note": "サイレントマジョリティーでは工事現場だった場所に建物が立ち、そこに欅坂から櫻坂に生まれ変わった彼女たちが立っている。孤独を抱えていた少女が”仲間”を歌う。その成長にグッとくるんですよね。"}]}, {"id": 9, "title": "Start over!", "artist": "櫻坂46", "category": "女性アイドル", "colors": ["#e63946", "#f4a261"], "tags": ["cool", "strong", "dark", "female"], "comment": "ベースのメロディーが本当にかっこいいし、途中のピアノソロは美しい、本当にメロディーだけでも魅力的な曲です。それに歌詞も良くて、「君は僕の過去みたいだな、僕は君の未来になるよ」って歌詞があるんです。かっこよすぎません？こういうパンチの効いた曲を真正面からぶつけてくる櫻坂が本当にかっこいいんです。", "videos": [{"label": "MV", "url": "https://youtu.be/YJRFD1AdaUE?si=LUvTZ82K-GVClU7X", "note": "かりんちゃんが鼻血垂らして、オフィスのものぶっ壊してます。最高にクレイジーで大好きです。あと全員選抜曲なのでいろんなメンバーのいろんなパフォーマンスを楽しめるのも魅力です。かりんちゃんがゆいぽんとハグするシーンが「黒い羊」を彷彿とさせて個人的に見るたびにグッときてます。"}, {"label": "その他の曲", "url": "https://youtu.be/FEfJB32wvsk?si=EUTGwAf0SUqmL2Fm", "note": "こちらは森田ひかるちゃんが信号機の上に登り、地上に降りたかと思えば椅子を蹴り上げています。ものを乱雑に扱う櫻坂好きなので助かります（？）るんちゃんが食べているチュッパチャップスはコーラ味らしいです。"}]}, {"id": 10, "title": "君に話しておきたいこと", "artist": "けやき坂46", "category": "女性アイドル", "colors": ["#00a6fb", "#72efdd"], "tags": ["emotional", "empathy", "calm", "female"], "comment": "歌詞の中に恋に落ちたという表現があるので恋愛曲と思われがちですが、私は友達や家族なども含めた愛しい人への気持ちを歌った曲だと思っています。出会ったことが偶然か必然かはわからないけれど、あなたの側にいられて嬉しい、そんな気持ちが温かいメロディーとともに語られています。", "videos": [{"label": "MV", "url": "https://youtu.be/llspFN0PgzM?si=KU-VJB73vmQkljha", "note": "これの衣装めっちゃ可愛いし、マントとスカートがひらひらと舞うダンスが本当に綺麗なんです。元々はshort verでの公開だったんですけど日向坂になるタイミングでfull verでの公開になったんです。運営さんありがとう！！"}, {"label": "その他の曲", "url": "https://youtu.be/-97bU0sptZU?si=gGMdgmy-487wZDHv", "note": "中学生の時「期待していない自分」山ほど聴いてたのですごく思い入れのある曲です。本当に大好きな曲なんです。「期待してないってことは夢を捨てたってことじゃなくて、それでもまだ何か待ってること」って歌詞になんかすごい救われる気持ちになるんですよね。"}]}, {"id": 11, "title": "青春の馬", "artist": "日向坂46", "category": "女性アイドル", "colors": ["#00b4d8", "#48cae4"], "tags": ["cheer", "emotional", "strong", "female"], "comment": "日向坂が頑張るあなたの背中を力強く押してくれる一曲。曲の最後の「The easy way has no meaning（簡単な道に意味はない）」という歌詞は日向坂としてデビューするまでの彼女たちの歩み、そして夢に向かって走り続ける人を応援するこの曲を表したフレーズだと思います。", "videos": [{"label": "MV", "url": "https://youtu.be/hZQzmzXjJB0?si=3X3QW11U0dlJx4mm", "note": "軽々と花束持っているように見えますがめっちゃ重いらしいです。あと撮影後に靴の中、髪の中と砂がいろんなとこから出てきたんだとか。あと白いお馬さんはCGではなく本物です！！"}, {"label": "ひなリハ", "url": "https://youtu.be/mTVIzJm-9oU?si=YKIB_DOYtt7FFXRR", "note": "みんなが「頑張って！！」って言ってくれるんです。そんなのなんでも頑張れちゃいますね。それにこの曲はペアダンスとかみんなのダンスが揃うからきれないとことか、歌詞にフォーカスされがちですが、ダンスもアツい気持ちにさせてくれるのでたくさんの人に見て欲しいです。"}]}, {"id": 12, "title": "誰のことを一番 愛してる？", "artist": "坂道AKB", "category": "コラボ", "colors": ["#6a040f", "#d00000"], "tags": ["dark", "cool", "love", "collab"], "comment": "AKBグループと坂道グループの合同楽曲。たくさんかわいい子がいる中であなたは誰を愛すの？あなたに愛してもらうために私は誰を殺せばいい？っていう激重ソングなんです、ゾクゾク超えてワクワクしちゃいますね（？）愛重めのメンヘラタイプの人におすすめの一曲です。", "videos": [{"label": "MV", "url": "https://youtu.be/9fbDHS8lRsE?si=kC2FLePfA5fouOL0", "note": "今考えるとメンツが強すぎてびっくりですね。宮脇咲良ちゃん、平手友梨奈ちゃん、齋藤飛鳥ちゃんが同じ映像の中にいるんですよ！？誰のことを一番に愛しているかなんて聞かれてもね？選べるわけなんかないじゃないですか！！！"}, {"label": "その他", "url": "https://youtu.be/0rc7V4mcjSo?si=ptT4-Mrtu0NpumKu", "note": "僕青が歌い継いでくれています。こうしてカバーしてくれる人がいるから名曲は残っていくんですね。本当ありがたいね。（誰やねん）"}]}, {"id": 13, "title": "大人サバイバー", "artist": "ラストアイドル", "category": "女性アイドル", "colors": ["#3d405b", "#e07a5f"], "tags": ["strong", "cool", "message", "female"], "comment": "秋元康先生作詞曲なので当たり前ではありますが、欅坂の曲と近しいものがあり個人的にとても好きです。厳しい現実に直面しても、とにかく突き進もうと思わせてくれる力強いメッセージと繰り返されるHey！という掛け声が強く心を打つ一曲。", "videos": [{"label": "MV", "url": "https://youtu.be/JxQMZUbNH7s?si=VipVptfmuPtCKA7d", "note": "ラストアイドルはとにかく人数が多いのでまじであれ？さっき可愛いって思った子もう映んない？え？ってなります。頑張って探してください。制服とスーツを掛け合わせたような、まさに大人と子供の狭間を表したような衣装がすごい好きです。"}, {"label": "その他の曲", "url": "https://youtu.be/oLJk-6BV60M?si=DItJL7kguVEMDbB7", "note": "こちらも疾走感のある曲になってます。ラスサビ前のトレイントレインってとこの振り付けと水溜まりの中でドロドロになりながら踊ってる姿が好きです。"}]}, {"id": 14, "title": "青空について考える", "artist": "僕が見たかった青空", "category": "女性アイドル", "colors": ["#4ea8de", "#ade8f4"], "tags": ["emotional", "calm", "pop", "female"], "comment": "大人になってふと子供心を失った自分を見つめるような曲。軽快で爽やかなメロディーに身を任せて、この曲とともに子供時代の自分と大人になった自分を重ねてみると、何か発見があるかもしれません。", "videos": [{"label": "MV", "url": "https://youtu.be/HW6U6QMLzP4?si=QcAfd16B7Fb6B2lC", "note": "デビューしたてのみんなの初々しさが眩しいMVになってます。ビルに囲まれて過ごす日々で子供心を忘れてしまった大人の気持ちを歌った歌詞を、この子達がこの先どんな風に表現してくれるのか楽しみですね。"}, {"label": "ダンスミュージックビデオ", "url": "https://youtu.be/h2kSkGZhAIo?si=0OvR9xDrEG_Zgzfq", "note": "人数が多い僕青ですが本当に綺麗にダンスが揃っているんです。全員の眩しい笑顔とフレッシュなダンスを楽しむならダンスミュージックビデオ！！"}]}, {"id": 15, "title": "コヨーテが鳴いている", "artist": "WHITE SCORPION", "category": "女性アイドル", "colors": ["#2b2d42", "#8d99ae"], "tags": ["dark", "cool", "calm", "female"], "comment": "音楽配信アプリでたまたま流れてきてめっちゃ好きになっちゃった曲。どこか寂しげで孤高の主人公みたいな空気感漂う感じが好きです。正直WHITE SCORPIONについては詳しくないんですけど、何度も何度もこの曲を聴いちゃうんです。あなたも一度聴いたら抜け出せないかも？！", "videos": [{"label": "MV", "url": "https://youtu.be/QmRoNIcHmWQ?si=wX85_n3lmQ1a9nZp", "note": "正直この曲紹介作るまでMVは見たことなくて、あらこんな可愛いお嬢さんが歌ってらっしゃったの！と驚いています。MV見ると曲の印象変わりますね。あの子との楽しかった記憶みたいな、でもそんな君はもういないみたいなことなんですかね。切なさが増していいですね。"}, {"label": "Dance Practice", "url": "https://youtu.be/eSQtkEaeKks?si=zlGLRMtAfYi26dCd", "note": "アイドルのダンスって手を多く使う振り付けが多くて、あんまり座り込むような振りってないんです。でもこの曲は結構アクティブに動く構成になっていてダンスを見るだけでも結構面白い！"}]}, {"id": 16, "title": "お姫様の作り方", "artist": "=LOVE", "category": "女性アイドル", "colors": ["#ff8fab", "#ffe5ec"], "tags": ["cute", "pop", "cheer", "female"], "comment": "イコラブちゃんは表現の幅が広いのでどの曲にしようかめちゃくちゃ悩んでこの曲になりました。社会を生きるプリンス、プリンセスを描いた曲です。あ、そうか私もプリンセスだわという気持ちになるとなんか日常が楽しくなります。「流した涙はシュガーキャンディ変わっていく口に含めば」って歌詞書く指原さん天才すぎません？", "videos": [{"label": "MV", "url": "https://youtu.be/2udLA8-QuD8?si=At9CToAAN57epOlY", "note": "とにかくセンターのきあらちゃんが可愛すぎるし、プリンセスイメージの衣装が可愛すぎです。ピンクにお菓子にお城にリボン、女の子の好きが詰まったような世界で日常をキュートに歌ってくれています。"}, {"label": "他の曲", "url": "https://youtu.be/E4PVynHrfp8?si=F3yYJl50MrVrLZt8", "note": "イコラブちゃんの曲で一番好きです。本当はノイミーちゃんにあげるために書いた曲を指原さんがこれはイコラブの曲だと判断して、イコラブちゃんにあげたらしいです。ほんとそうだなって。夢を追う人と夢を叶えた人、どちらにもその苦悩があって、そのリアルを歌った曲です。アイドルの表現の既成概念を破る作品だなって思います。可愛いだけじゃないイコラブちゃんをこれきっかけでぜひ知ってほしい！！"}]}, {"id": 17, "title": "モブノデレラ", "artist": "≠ME", "category": "女性アイドル", "colors": ["#4a4e69", "#c9ada7"], "tags": ["dark", "emotional", "strong", "female"], "comment": "シンデレラの物語の中で主人公にもそのお姉さんや継母にもなれなかった、”モブ”の心を描いた一曲。憎しみや嫉妬を弱々しく表現するのではなく、力強く表しているのがポイントです。新しい視点で綴られる歌詞は何者かになりたいのになれないと感じる人の心に真っ直ぐに届きます。ちなみに今年「愛くださいませ」という曲流行りましたよね、それはこの子達の曲です！！ダークな表現も切ない表現もノイミーちゃんはこなしちゃうんです", "videos": [{"label": "MV", "url": "https://youtu.be/PlYXXoMPWjs?si=CoKQ66ngJMNb-i5H", "note": "アイドルのMVらしからぬ灰色の衣装は灰を被った少女（シンデレラ）を表していて、でも彼女たちはシンデレラにはなれないモブの少女なんだよな、って思うと胸がぎゅってなります。"}, {"label": "ライブ", "url": "https://youtu.be/43nOhwLQ4tk?si=ABmrS3aLSbmU2jvZ", "note": "ノイミーちゃんは生歌がとにかく強くて、ももきゅんやなんかちゃんを中心としたメンバーの歌声は聴く者の心を真っ直ぐに射抜く力強さがあります。目力やダンスにも迫力があって、ライブで一番魅力を発揮するグループです。"}]}, {"id": 18, "title": "超孤独ライオン", "artist": "≒JOY", "category": "女性アイドル", "colors": ["#f77f00", "#fcbf49"], "tags": ["cool", "strong", "fun", "female"], "comment": "ロックやメタルのような曲調でとにかくエレキギターがかっこいい曲です。メンバーの真っ直ぐな歌声やハモリは曲の力強さを加速させていています。曲中にメンバーの出身地の方言などが曲中のフレーズに組み込まれていて、「おもんないなあ」っていうサビ前のフレーズが好きすぎるのでとりあえず聴いてください。", "videos": [{"label": "MV", "url": "https://youtu.be/Ry9UCc9H3nw?si=6pp3E0CsYE9zRDVK", "note": "MVを載せておいて言うことではありませんが、ライブverがとにかく好きなのでそっち見てください。お願いです。この曲はライブだからいいんです。"}, {"label": "ライブ", "url": "https://youtu.be/EADwZ3Lu5rA?si=8ApRgKzUsZu6g4kA", "note": "この曲絶対疲れるから自分がアイドルだったら絶対ライブのセトリに入れたくないです。でも自分がライブにいく側なら絶対セトリに入っていて欲しいです。腹の底から湧き出るうような歌声をぜひ聴く、と言うより体感してください。"}]}, {"id": 19, "title": "走れ！", "artist": "ももいろクローバーZ", "category": "女性アイドル", "colors": ["#ff006e", "#ffbe0b"], "tags": ["cheer", "pop", "fun", "classic"], "comment": "ガムのCMでこの曲がだいぶ前に使われていて、その時から定期的に私の中でブームが来ます。この曲を聴くと無性に走り出したくなって、いくぞって気持ちになります。気合い入れたい時におすすめです。個人的ライフハックですが、遅刻しそうな日に茶山駅（最寄り駅）からこの曲再生してダッシュしたら曲が終わる頃に大学の大階段に着きます。曲の内容が1ミリも入ってこないのでおすすめはしません。", "videos": [{"label": "MV", "url": "https://youtu.be/tCD81ACqUYk?si=av00SYhOL58Mx4up", "note": "青空とももクロさんなんてなんぼあってもええですからね。走れっ！っていう曲なんですからね、子供との相性もバッチリだし、最高に元気になれちゃうMVです。"}, {"label": "ライブ", "url": "https://youtu.be/QSI-dvBS4JI?si=wvU3aXf07fl-zVD7", "note": "ライブで照明に照らされながらパワフルにアイドルしてるももクロさんが大好きです。可愛いのはもちろんのこと、体育会系の元気っ子な感じがももクロさんも持ち味で、それが最大限に感じられる映像になっています。"}]}, {"id": 20, "title": "えび♡バディLOVE", "artist": "私立恵比寿中学", "category": "女性アイドル", "colors": ["#ff5d8f", "#fad2e1"], "tags": ["fun", "pop", "cheer", "female"], "comment": "「ありのまま愛そうぜ！えびバディ」って歌詞からもう素晴らしいですよね。明るくポップにこの世の全てを全肯定してくれる曲です。エビ中の元気いっぱいなパフォーマンスととにかく相性がいいし、途中えびえび言ってるのがなんかクセになっちゃいます。", "videos": [{"label": "MV", "url": "https://youtu.be/X9lx1XMRwzs?si=zklMaj42_NMZsItf", "note": "正直に言うとよく意味のわからないMVです。なぜかメンバーが取っ組み合いの喧嘩してるんですけど、まあ可愛いからいっかと思っています。たまにシュールなところもエビ中の面白いところで、おもしれえ女が揃っててなんでも本気なのが魅力です。"}, {"label": "その他の曲", "url": "https://youtu.be/F_FzaE1XGeI?si=ssIWkR_vAus-geBy", "note": "「愛のレンタル」結構SNSでバズりましたが最初はマカロニえんぴつはっとりさんがエビ中に提供した楽曲だったことみなさん知ってましたか？女性が歌うからこそマカロニえんぴつverとはまた違った良さがあるのでぜひお楽しみください。"}]}, {"id": 21, "title": "トゥモロー最強説!!", "artist": "超ときめき♡宣伝部", "category": "女性アイドル", "colors": ["#ff6b6b", "#ffd93d"], "tags": ["cheer", "cute", "pop", "female"], "comment": "最高の日でも、最悪の日でもきっと明日は最強じゃん！？ってとき宣ちゃんが全力で伝えてくれる最高の応援歌です。1日のはじめに気合いを入れるのに聴くのも良し、1日の終わりに自分を慰めるために聴くのも良し、全ての日を最高の日に変えてくれる超最強な一曲です。", "videos": [{"label": "MV", "url": "https://youtu.be/ddnVPEjXypU?si=pgLLQqZcZivrPZq0", "note": "この曲は超ときめき♡イエローのあきちゃんが加入したばかりの頃でそのフレッシュさやこっからいくぞっていうみんなの気合いも感じてすごく素敵なMVになっています。"}, {"label": "ライブ", "url": "https://youtu.be/Cgi1NHRXVuE?si=opYf5wg11XJUeUzZ", "note": "ファンのみんなとの掛け合いもすっごく素敵だし、ライブの歌声の力強さがとき宣の魅力であり強みなので、この曲を最大限に味わうならやっぱりライブ映像がおすすめ！"}]}, {"id": 22, "title": "デコ！", "artist": "いぎなり東北産", "category": "女性アイドル", "colors": ["#f15bb5", "#fee440"], "tags": ["fun", "strong", "cute", "female"], "comment": "ギャルって日本を明るくするんだなって実感します。デコって派手にやって、可愛くして気分アゲ⤴︎てこ？って曲です。時代は”デコ”です。バチバチに盛って自分の世界ギラギラにして自分の機嫌は自分でとってかなきゃね！！「うちらの反骨デコで証明！」っていうサビ前のフレーズが好きで、自分にとっての可愛いで天下取ってやんよってかんじの可愛さと強さを併せ持ってるのが推しポイントです。", "videos": [{"label": "MV", "url": "https://youtu.be/LHTIO85sJsM?si=SoU3SIZ2RQW61EdY", "note": "パラリラパラリラいわせてそうな東北産ちゃんたちがデコトラの前でギラギラのキックボード乗ってます。お、トンチキか？と思った方、この程度ではトンチキとは言いません。スタダのアイドルなのでね！"}, {"label": "その他の曲", "url": "https://youtu.be/VbmtkNs8ueQ?si=4B5gVOBGWqCM9ZEf", "note": "東北産なのでね方言ゴテゴテなのもいいし、耳に残るキャッチーなフレーズもいっぱいで皆産この曲で東北産のトリコになっちゃうのでは！？"}]}, {"id": 23, "title": "完璧主義で☆", "artist": "FRUITS ZIPPER", "category": "女性アイドル", "colors": ["#c77dff", "#ff99c8"], "tags": ["emotional", "cheer", "empathy", "female"], "comment": "歌い出しの「何度バカと呼ばれたってもしもあざ笑われたって気にせず歌い続けてみるよ完璧主義で」って歌詞が本当に好きなんです。やりたいことに一生懸命取り組んでいると周りの反応が気になることもあるけれど、そんなこと気にせず突き進む勇気をもらえる曲です。そのあとに大丈夫大丈夫というフレーズが繰り返されて、それがこちらに投げかけてくれているようにも、フルーツジッパーのみんなが自問自答しているようにも思えてぐっときます。", "videos": [{"label": "音源", "url": "https://youtu.be/ZK28v2j325k?si=BzGl6bgnnHwhv-A1", "note": "MVがないのはなんとなく納得だなって思います。この曲はその時の自身の状況やフルーツジッパーの状況に重ねて聴くと心にグッとくる曲なんです。ライブ映像がたくさん上がっているのはそういう理由からなのではないかと。"}, {"label": "ライブ", "url": "https://youtu.be/DpFWS8aTi4s?si=YaA1SlSFfsUPafVa", "note": "るなぴの歌い出しの安定感がすごいし、このメロディーがるなぴの独特の歌声にマッチしていてこの曲の魅力を増幅させているなって思います。"}]}, {"id": 24, "title": "すーぱーかれんたいむ", "artist": "松本かれん", "category": "ソロ曲", "colors": ["#ffb3c6", "#ffe5ec"], "tags": ["cute", "cheer", "pop", "solo"], "comment": "まつかれ全肯定ソングのようでほんとは聴いてるみんなを肯定してくれる自己肯定感爆上げソング。とにかくまつかれのマカロンボイスを聴くだけで幸せになれるし、この曲聴いて心にまつかれ宿すとなんかなんでも頑張れちゃいます。かわいいとか全然柄じゃないし､まつかれ推しとかじゃないから､とかいう人もとにかく聴いてください。ほんと誰でもハッピーになれます。", "videos": [{"label": "音源", "url": "https://youtu.be/nVNN43CHNZY?si=H9XOgjV_ouP3lpBQ", "note": "公式のライブ映像がないので公式音源です。もったいない。TikTokとかで色々かれんたんがぷりぷり踊ってるの調べたら出てくるので是非見てください。赤ちゃんの動画見ている時と同じ気持ちになります。"}, {"label": "他の曲", "url": "https://youtu.be/v2Q3upls4ZY?si=4kDkB_Eow10X_wfx", "note": "かれんたんといえばキューストのぱるたんとのユニットPiKiもかわいいんです！！ほんとファンシーで画面の中にかわいいしかないMVぜひみて！"}]}, {"id": 25, "title": "キミのことが好きなわたしが好き", "artist": "櫻井優衣", "category": "ソロ曲", "colors": ["#b8f2e6", "#ffa69e"], "tags": ["cute", "love", "pop", "solo"], "comment": "もうタイトルから素敵な曲ですよね。この人といる時の自分好きだなって思える相手ってめっちゃ大事だと思うんです。それにスマホのアプリに例えた乙女心がめっちゃかわいい曲です。", "videos": [{"label": "MV", "url": "https://youtu.be/FxFubtiWtK4?si=f-iWbRn9gyt8ddI-", "note": "好きな人のこと考えてルンルンしているゆいちゃんがひたすらにかわいい、ずっとキュートなMVになっています。"}, {"label": "ライブ", "url": "https://youtu.be/UNRaW12xN-A?si=zkp0RBPHISyuEgLG", "note": "可愛すぎて地上に天使が舞い降りたかと思いますね。いいえ、これは天性のアイドルです。人類にしては可愛すぎますね。ああかわい。"}]}, {"id": 26, "title": "倍倍FIGHT!", "artist": "CANDY TUNE", "category": "女性アイドル", "colors": ["#ff9f1c", "#ffbf69"], "tags": ["fun", "cheer", "pop", "female"], "comment": "とりあえずこの曲一つあれば、ひとりの時もテンションアゲアゲ、カラオケでもその場をぶち上げることができちゃいます。早口言葉みたいなパートが攻略できればこっちのもんです。頑張りましょう。キャッチーなメロディーに注目されがちですが、この曲めっちゃ歌詞がいいので是非歌詞にもご注目。", "videos": [{"label": "MV", "url": "https://youtu.be/9HKbo1FstOE?si=3W4mJB3EmsZ1bHzo", "note": "なんか情報量多いけどすごい元気になることには間違い無いのでみなさん聴いてください、見てください。"}, {"label": "その他の曲", "url": "https://youtu.be/M8HGJfeq364?si=-Km5QFLXxkE6D2cm", "note": "すっごくかわいい曲があるんです！でも倍倍FIGHT!に埋もれているんです！もったいない！超アイドル感満載でかわいいこの曲をもっとたくさんの人に知って欲しいと思いながら私は毎回カラオケで歌ってるんです！！！ドーナッツ！！！！！！！！！"}]}, {"id": 27, "title": "かわいいだけじゃだめですか？", "artist": "CUTIE STREET", "category": "女性アイドル", "colors": ["#ff70a6", "#70d6ff"], "tags": ["cute", "empathy", "fun", "female"], "comment": "この曲がいいことなんてとっくに知ってるわって人、まあそんなぷりぷりしないでください。改めてみなさんにお教えしたいぐらいいい曲なんです。「かわいいだけじゃだめですか？」ってセリフのぱるたんがかわいいことはもちろん、日常をドタバタ生きる私たちを描いたようなリアルな歌詞もすごく心に刺さるんです。自分かわいいからなんでもいっか！っていうマインドで行きましょう。", "videos": [{"label": "MV", "url": "https://youtu.be/jZqTz1G8G04?si=Ny5yXLpFJYmIB2Bz", "note": "すごい社会をリアルに描いた曲ですがMVはめちゃくちゃプリティでございます。本当にキラキラきゃわきゃわでアイドルのMVはこう出なくっちゃ！！！ってかんじです。"}, {"label": "その他の曲", "url": "https://youtu.be/gf6ycMwbBSs?si=_m4kG5Cbf-yu4dGH", "note": "川谷絵音さんが楽曲提供した曲なんですけど、雰囲気がかわいいとエモがいい感じに掛け合わさっていて新感覚の曲です。"}]}, {"id": 28, "title": "Happiness", "artist": "嵐", "category": "男性アイドル", "colors": ["#ffb703", "#fb8500"], "tags": ["cheer", "classic", "pop", "male"], "comment": "嵐がこの世に存在しないというだけで一回虚無ってしまいます。強く生きていきましょう。逆に嵐がテレビの向こうで輝いていた時代を過ごせたことを誇りに思っています。Happinessなんて日本の国歌なんじゃないかってぐらいみんな知ってますよね。でもめちゃくちゃ歌詞がいいことをみなさんに改めて再確認してほしいんです。めっちゃ心に刺さる曲なんです。", "videos": [{"label": "MV", "url": "https://youtu.be/HeXVJvEYynw?si=i2HZRxo3CiZ5JPIg", "note": "みんな若い！！！！ゆるっと嵐みんながわちゃわちゃしたMVなんとも心が和みますね。"}, {"label": "その他の曲", "url": "https://youtu.be/JedKBJVHhiE?si=Ow1gZbBrpsyiBtPI", "note": "Monsterも聴いてください。私は生粋のテレビっ子なので「ドラマ怪物くん」を見て育ったため、この曲めっちゃ好きなんです。それに大きくなって聴いてみるとめっちゃいい曲やん！！って思ったのでおすすめします。"}]}, {"id": 29, "title": "がむしゃら行進曲", "artist": "SUPER EIGHT", "category": "男性アイドル", "colors": ["#e63946", "#ffb703"], "tags": ["cheer", "fun", "classic", "male"], "comment": "どんな時も関西人魂でいったんで！！その心意気に背中押される一曲です。悩んで立ち止まることもあるけれど、たまにはあーだこーだ考えずにがむしゃらにやってみよう！！そう思えます。", "videos": [{"label": "ライブ", "url": "https://youtu.be/66UWdooHDqw?si=gA_nks6uOYDH5ZLQ", "note": "エイト兄さんみんなステージ上にいるのにすごく近い存在に感じるんです。ライブを見ている一人一人にしっかり届けようとしてくれているのが伝わりますね。"}, {"label": "踊ろう", "url": "https://youtu.be/Mahi8FFjrOs?si=K0RzNlhOlI5_BXcB", "note": "コロナの時代に投稿してくれた動画です。日本中が落ち込んでいる時に元気にしたんで！！ってかんじでこうしてダンス動画を投稿してくれて、本当に太陽のようなお兄さんたちだなと思いました。見てると無条件に元気になれるのでぜひ見てみてください。"}]}, {"id": 30, "title": "証拠", "artist": "WEST.", "category": "男性アイドル", "colors": ["#ff595e", "#ffca3a"], "tags": ["cheer", "strong", "emotional", "male"], "comment": "「こんなにも笑っていや泣いてせわしなく叫ぶ君の心は頑張っている証拠だよ」歌い出しからめちゃくちゃ素敵な歌詞なんです。頑張っている時って自分の努力の証拠を探しても自分じゃ見つけられないってことがあります。でもWEST兄さんたちがその度に君のそのせわしなく動く心が何よりもの証拠だと気づかせてくれるんです。この曲があれば報われるかわからない努力も怖く無いですね。", "videos": [{"label": "MV", "url": "https://youtu.be/AzgQe4SfH9E?si=B-Ka3mlBWFL73yaO", "note": "メンバーみんなで輪になって歌っているシーンがめちゃアツい気持ちが伝わってくるのでみてください。これを歌うWESTさんがもう見れないことを思い出してなんか歌への感動とは違う意味で泣けてきそうです。助けてください（？）あとMVフルで出してください運営さん。これショートverなのは世界のバグです。"}, {"label": "ライブ", "url": "https://youtu.be/dWWqaAY2aOA?si=YxZZwXoEpcZYacVF", "note": "こんなん野外フェスで歌われたら沸くに決まってますよね。やっぱりこの歌は生歌での心をそのままにぶつけた歌声がめっちゃいいんです。ぜひこちらもみてください。"}]}, {"id": 31, "title": "「生きろ」", "artist": "NEWS", "category": "男性アイドル", "colors": ["#6f2dbd", "#b298dc"], "tags": ["strong", "message", "emotional", "male"], "comment": "落ち込んでいるわけじゃなくても気合い入れたい時とか、楽しい時とかもアツい気持ちになれる曲です。生きろというタイトルになんか重いなって感じるかもしれませんが、なんか何もやる気になんないなって時はとりあえず生きよう！そう思うだけで一歩踏み出す勇気が出ます。ぜひこの曲に背中押してもらってください。", "videos": [{"label": "MV", "url": "https://youtu.be/VrxuvrYiNFQ?si=_dmdNEbQ06eJMvPy", "note": "いろんな考察ができるMVです。それぞれの表情や歌い方、MVのストーリーをじっくり見て自分なりの解釈を見つけて見てください。"}, {"label": "ライブ", "url": "https://youtu.be/4cQgDb0Wuug?si=1DDULQ8IJoCNyyQg", "note": "この曲は手越くんが歌うラスサビが核みたいなとこがあるんですけど、3人になってからもこうしてまっすーが受け継いでくれていて、そこにグッとくるのでぜひ見てみてください。"}]}, {"id": 32, "title": "ネガティブファイター", "artist": "Hey! Say! JUMP", "category": "男性アイドル", "colors": ["#ff006e", "#3a86ff"], "tags": ["fun", "cheer", "empathy", "male"], "comment": "めっちゃポップで明るい曲なんですけど、歌詞をよく見てみるとネガティブな心とのバトルを描いた曲なんです。あーだこーだ考えちゃうけどそれでもいいじゃん？ファイティングポーズで受けて立ってやろうぜ？みたいなかんじで、ネガティブな自分も前向きに捉えられちゃう最高の曲です。", "videos": [{"label": "MV", "url": "https://youtu.be/hgCPxGwhuwg?si=pbniJugOuqKcROEG", "note": "Hey! Say! JUMPさんってカラフルな原色カラーがほんと似合います。みんなで楽しくわちゃわちゃしながら明るく曲を届けてくれるMVです。自然とニコニコしちゃいます。"}, {"label": "振り付け", "url": "https://youtu.be/Mpwj7skuYBo?si=fpHqp5wy5N3L_gVP", "note": "この曲のポイントはキャッチーで歌詞を体現したような振り付け。実はこの曲のダンスは「オトナブルー」で有名になった新しい学校のリーダーズさんが振り付けしてくださったんです。動画の方ではさすがダンサーと感じるキレキレのダンスをみることができます。上靴吹っ飛んでいくのも注目です。"}]}, {"id": 33, "title": "勇気100%", "artist": "なにわ男子", "category": "男性アイドル", "colors": ["#ffbe0b", "#ff006e"], "tags": ["cheer", "classic", "pop", "male"], "comment": "これは旧ジャニーズグループみんなの曲だと思っています。個人的にはSexyZoneの勇気100%で育った世代なので何かしらの音楽配信アプリでセクゾバージョン聞けたらいいのになと思い続けています。子供向けの曲だから大人が聴くのは、、って思う人もいるかもしれません。でも大人が聴いても、というか大人が聴くからこそあの頃のように勇気出して新しいことに踏み出してみようって元気がもらえます。フレッシュな気持ちを取り戻せる一曲です。", "videos": [{"label": "音源", "url": "https://youtu.be/09WKkUn4-uM?si=X1BsiOJoZv9gQyFg", "note": "なにわさんの音源は関西の元気でパワフルな空気感があってめっちゃいいです。子供も大人もみんなで聴きたいですね。"}, {"label": "忍たま", "url": "https://youtu.be/sFqukrJO5bM?si=IA0FG1cFeOdu7nt8", "note": "友達と忍たまの映画を観に行って勇気100%で泣きました。やっぱり忍たまはいいですね。このMVで久々に夕方Eテレ見る空気感味わってみてください。"}]}, {"id": 34, "title": "ぎゅっと", "artist": "timelesz", "category": "男性アイドル", "colors": ["#ff99c8", "#a9def9"], "tags": ["calm", "empathy", "cheer", "male"], "comment": "日常の中でふと自分でこのままでいいのかなって立ち止まりたくなる時にそっと寄り添ってくれる一曲です。自分のことってなんだかんだ後回しにしがちで労わることを忘れてしまいますが、この曲を聴いて自分のことぎゅっとしてあげてください。", "videos": [{"label": "MV", "url": "https://youtu.be/nqRkqS9dL0E?si=8DaxbssJQ0jyV-NU", "note": "どおおおおおおおしてshort verしかないんだああああああああああああ。\n失礼、取り乱しました。切実にフルがYouTubeで聴きたいです。"}, {"label": "timelesz ver", "url": "https://youtu.be/lyBRe1ZC68k?si=RaL_tfr9t8SXs9X4", "note": "この曲をこれからも大切に歌い継ごうとしてくれているのが嬉しいです。"}]}, {"id": 35, "title": "最初はキュン！", "artist": "中島健人", "category": "ソロ曲", "colors": ["#4361ee", "#4cc9f0"], "tags": ["cute", "love", "pop", "solo"], "comment": "この曲がいいのはもちろんのことなんですけど、それ以上に中島健人がソロになっても女の子がキャーって言いたくなるアイドルを全力でやってくれているという事象が私は大好きなんです。ずっとキラキラの顔面でアイドルど真ん中のことをやってこの日本のアイドル界のステージで輝いてくれてることまじセクシーサンキューってかんじです。これ言っちゃダメなのかな？", "videos": [{"label": "ライブ", "url": "https://youtu.be/mZKAWkLFsvY?si=xEKiAE1tD9-9JRau", "note": "汗かいてもビジュがいいってどういうことですか？なんかケンティーってすげえなってプロだなって思います。表情管理やパフォーマンスの魅せ方何をとっても安定感があって、キラキラしてて一生アイドルしてて欲しいな。リアルに「絶対アイドル辞めないで」ってかんじ。"}, {"label": "その他の曲", "url": "https://youtu.be/7qiOPfB_kCM?si=WXG5IpouVgcIgcOV", "note": "「君は君だけの一等星僕が照らし続けるのさ」ご自身が発光している自覚あって大変助かりますね。堂々とヒーローというコンセプトをまっとうする姿に結構トンチキソングなことを忘れてしまいそうになります。あぶね。"}]}, {"id": 36, "title": "Key of Heart", "artist": "King & Prince", "category": "男性アイドル", "colors": ["#f4a261", "#e9c46a"], "tags": ["cheer", "empathy", "pop", "male"], "comment": "「さあ、明日がやってくるもう一人で悩まないで」こんな素敵な歌詞をアイドルに歌われたら元気になるに決まってますよね。人に心配されるのは苦手だけど、アイドルがステージの上で語りかけてくれる言葉にはちょっと素直になれるってことあるんです。この曲はまさにそういう心の扉を開いてくれる曲だなって思います。", "videos": [{"label": "音源", "url": "https://youtu.be/tvH-SPo8R84?si=PUcmYzGdm0eMrI4o", "note": "5人時代の公式音源がなくて結構ショックです。でもふたりで頑張っているキンプリも好きなので良しとします。むしろ2人でのアルバムでこの曲入れようって言ってくれた廉くんありがとおおおおお。"}, {"label": "その他の曲", "url": "https://youtu.be/B8JyKPo7Wos?si=4_2ZinMNsGYZZg_9", "note": "キンプリが2人になってからの曲だと「Heart」が一番好きです。アイドルらしいかっこよさも可愛らしさも持った曲で、聴くだけでワクワクします。元乃木坂46の山下美月ちゃんと廉くんのドラマの主題歌で、ドラマにもぴったりだったなあ。"}]}, {"id": 37, "title": "希望の丘", "artist": "King & Prince×50TA", "category": "コラボ", "colors": ["#ff006e", "#ffbe0b"], "tags": ["fun", "pop", "classic", "collab"], "comment": "トンチキを通り越して、これは名曲なんじゃないかと思っています。いや、迷曲か。曲中ずっと、差し上げます、いただきます、直射日光を避けて保存してください、タッパーに詰めて、、って何のやりとりをしているのかわからなくて、とにかく何をキンプリに歌わせてんねんってかんじですwwwほんと50TA(狩野英孝)の絶妙な音楽センスがクセになります。", "videos": [{"label": "MV", "url": "https://youtu.be/3WUFfuH9tYY?si=bSedkWdRENfrvq_y", "note": "50TAがずっと大御所感を漂わせてるとことか、お客さんとのコールアンドレスポンスとかなんか全部がツボです。この絶妙なシュールさを求めて何回も見ちゃうんですよね。"}, {"label": "その他の曲", "url": "https://youtu.be/SFY063OlrBQ?si=vk-uBBLqCEAaijXg", "note": "かのe、あ間違えた。50TAってなんでこんな人の頭に残る歌を作れるんでしょうね。笑いを狙いすぎてないけどちゃんと面白いのほんと天才。"}]}, {"id": 38, "title": "ナミダの海を越えて行け", "artist": "Snow Man", "category": "男性アイドル", "colors": ["#0096c7", "#48cae4"], "tags": ["cheer", "emotional", "strong", "male"], "comment": "喜びの涙、悲しみの涙、人には色んな涙があって、涙の海を航海した先にはきっと夢見た未来が待っている、そんなメッセージを晴れやかに歌った一曲。なんかしんどいなって時、聴く音楽まで鬱々としていたくはない。けれど、しっかり心に響く曲を聴きたいって人におすすめです。", "videos": [{"label": "MV", "url": "https://youtu.be/DY8FfX-DDb4?si=VkoTejDNmN45QMSd", "note": "メンバーのレコーディング中の着飾らない姿が、みんな一人の人間でここまでいろんなこと乗り越えてきたんだろうなって感じるMVです。心打つ歌詞と全力で歌ってくれている姿が相まって曲の深みが増しますね。"}, {"label": "その他の曲", "url": "https://youtu.be/LZW4zUmE0qY?si=L5jV050AVqpojgb3", "note": "シンプルにテンションが上がるので好きな曲です。メンバー同士がじゃれ合いながら楽しそうに歌ってくれるので歌番組とかで披露してくれる時楽しみなんですよね。"}]}, {"id": 39, "title": "Good Luck!", "artist": "SixTONES", "category": "男性アイドル", "colors": ["#2b2d42", "#ef233c"], "tags": ["cheer", "fun", "cool", "male"], "comment": "なーんかしんどいなってことがあってもSixTONESのお兄さんたちが吹っ飛ばしてくれちゃう曲です。「何回だってIt’s okay！最後はやっぱり笑って踊ろうぜ」有限な人生楽しんでいきたいよねって気付かされます。", "videos": [{"label": "MV", "url": "https://youtu.be/bq2vctuvBGY?si=wj2XCy7aQulYjKPp", "note": "SixTONESのみんながなんとかなんじゃね？って肩組んでくれるような気持ちになります。心に刺さる曲もラフに歌ってくれるのが魅力だなって思います。"}, {"label": "その他の曲", "url": "https://youtu.be/kk-k23Sf3SE?si=KCv2OzOGW3zRm4nn", "note": "私は演技してる時の松村北斗くんがめっちゃ好きなんですけど、その表現力が現れているのがこの曲の歌い出しだなって思います。儚く消えそうだけど、力強さを感じます。SixTONESみんなイカツイお兄さんだと思われがちですが実はこんな繊細な表現もできちゃうんですね。"}]}, {"id": 40, "title": "ダイヤモンドスマイル", "artist": "なにわ男子", "category": "男性アイドル", "colors": ["#a2d2ff", "#ffafcc"], "tags": ["cute", "pop", "cheer", "male"], "comment": "「また私なんてってセリフ君には似合わないよ」自分を卑下してしまいそうな時に君のダイヤモンドのような笑顔見せてって王子様たちが笑いかけてくれる曲です。キラキラ感やフレッシュさ、日本の男性アイドルに求めているもの全てを満たすことができる最高の曲です。これがジュニアジュニア時代の曲ってことが恐ろしいですよね。あとなんで2番をライブでしか聴けないんですか。", "videos": [{"label": "MV", "url": "https://youtu.be/uQx7Lmb-dcg?si=yZkpq7s6daraeuSH", "note": "キラキラの王子様衣装をきてニコニコの笑顔を見せてくれて、このMV観ただけで肌年齢5歳は若返ります。女の子の思い描く夢の世界が広がっていて、日本の宝すぎます。"}, {"label": "その他の曲", "url": "https://youtu.be/5VpK2Edk2Cw?si=J0QcAq3E4j9HbAXo", "note": "なにわ男子の元気が出る歌といえば「サチアレ」も欠かせません。「忘れないでいつでも君の側にいるから」なにわちゃんが側にいてくれるならなんでも頑張れちゃいますね。"}]}, {"id": 41, "title": "陰ニモ日向ニモ", "artist": "Travis Japan", "category": "男性アイドル", "colors": ["#212529", "#adb5bd"], "tags": ["cool", "dark", "strong", "male"], "comment": "アップテンポだけどダークな空気感も感じられる一曲です。私の母がトラジャにどハマりしてて、私は朝イチリビングからこれが流れてくるので目が覚めます。", "videos": [{"label": "MV", "url": "https://youtu.be/JAbLbKqZ1RY?si=BNwmvPlf9P7-NWqJ", "note": "オセロのようなセットが人間の表裏、影と日向を表現しているみたいです。メンバーも白のスタイルになったり黒の衣装になったりでシックに世界観を表現しています。トラジャさんの武器であるダンスのキレにも注目です。"}, {"label": "ライブ", "url": "https://youtu.be/rQ5_cSaC5_s?si=DyK0Xwx5jnU41ron", "note": "「ぜんぶ、あなたのためだから」っていうドラマの主題歌なので「ぜんぶファンのみんなのためだから」って言ってから七五三掛くんが曲振りするんですけどほんとそれがかっこよすぎてきゃあああああってかんじなので皆様に観ていただきたい。それで私のお母さんのようにトラジャ沼にハマっていただければと思っています。by布教に成功した女"}]}, {"id": 42, "title": "でこぼこライフ", "artist": "Aぇ! group", "category": "男性アイドル", "colors": ["#e76f51", "#2a9d8f"], "tags": ["fun", "cheer", "pop", "male"], "comment": "起こしてって言ったよな？から始まるセリフパートが有名な曲！「映画実写おそ松さん」の主題歌で兄弟たちの騒がしい毎日を描いた一曲です。どんな日もいろんなことがあるけど結局はなるようになる、なんかそう思わせてくれます。", "videos": [{"label": "MV", "url": "https://youtu.be/M-ATyBXMzg0?si=QqMHR2J2X_KItFzQ", "note": "ドタバタわちゃわちゃしている関西人ほど観ていて和むものはありません。佐野くんがのびのび末っ子しているのもめっちゃいいよなって思います。"}, {"label": "その他の曲", "url": "https://youtu.be/I-xwDWfGIc4?si=9jzk8GiqK_mC0hsS", "note": "これはAぇさんがデビューしたての頃で本格的に楽曲の中には参加していないんですけどでちょいちょい映るAぇさんが可愛いしおもろいので観てください。やっぱり関西のアイドルを観ていると元気が出ますね。人情や熱い心を感じさせてくれます。"}]}, {"id": 43, "title": "Believe×Believe", "artist": "超特急", "category": "男性アイドル", "colors": ["#3a0ca3", "#f72585"], "tags": ["fun", "strong", "cheer", "male"], "comment": "超特急の魅力ってアイドルとは思えないメンバーの変顔と、8号車（ファン）の本気のコールが揃うことで完全体になるパフォーマンスにあると思うんです。その超特急らしさを存分に味わえるのがこの曲なのではないかと思い選びました。サビでビーリ！ビリ！ってコールするのも良し、白目剥いて電気に打たれてみるのも良し（？）とにかく頭空っぽにして大暴れする！それが超特急の楽しみ方です。音源だけではなくぜひYouTubeまたはU-NEXTでライブ映像を観てください。", "videos": [{"label": "MV", "url": "https://youtu.be/ovD4Bd0hShc?si=uE5T_XDFaIXnXKz1", "note": "これは頭で理解しようとしてはいけません、よくわからないなってなるのが正解です。まあ要するに考えるな、感じろってことです。"}, {"label": "ライブ", "url": "https://youtu.be/9PmFHyA0wvc?si=Rv3LITcprvGNTdih", "note": "メンバー全員顔面崩壊しております。最高です。イケメンがこんなにも本気で変顔してくれる世界線があるんだともはや感動します。ちなみにこれが超特急の通常運転です。"}]}, {"id": 44, "title": "MECHA KUCHA", "artist": "超特急、DISH//", "category": "コラボ", "colors": ["#f72585", "#4cc9f0"], "tags": ["cool", "strong", "fun", "collab"], "comment": "2026年のクリスマスに出たばかりの新曲です。同じ年の同じ日に結成した超特急とDISH//の結成15周年を記念したコラボ曲です。ボーカル3人の声の相性が良すぎで聴いててほんと心地がいい。シューヤくんのエッジボイスやタカシくんの優しい包み込むような歌声、匠くんの芯の通ったバンドマン魂感じる声全部がいいんです。それにギター、ベース、キーボード、ドラム本当に全部がかっこいいんです。それに合わせてダンサーチームが踊って、こんな贅沢いいんですか？爺や！！！！", "videos": [{"label": "MV", "url": "https://youtu.be/moFui7i-lCA?si=tDyQTDX7Vpt4770P", "note": "本当にお兄さん方顔面が強すぎる。なんで？なんでこんなに顔面強いの？殴られたかおもたわ。"}, {"label": "その他の曲", "url": "https://youtu.be/2G1w8zjcXEE?si=w0W3lJCVqcrUGezA", "note": "EBiDANの原点である二組のことを語ったのでこの曲も紹介させてください。「ソイヤ」です。今年EBiDAN流行ってたもんな詳しく知りたいなって方いらっしゃいましたら入口はここです。これ一回聴いたらソイヤソイヤ言ってしまう病気にかかるのでお気をつけて。"}]}, {"id": 45, "title": "アイドルパワー", "artist": "M!LK", "category": "男性アイドル", "colors": ["#ff99c8", "#fcf6bd"], "tags": ["cheer", "emotional", "empathy", "male"], "comment": "アイドルがアイドル目線の曲を歌った曲ってたくさんあるんですけど、その中でもダントツで好きです。会社や学校も君のステージ、そこで輝く君がいてくれるから僕たちはステージの上で輝けるっていう歌詞なんです。え、泣いちゃう。たくさんたくさん憧れと夢をくれた彼らが自分と肩を並べてくれている気持ちになれて、毎日頑張ろうって思えます。", "videos": [{"label": "MV", "url": "https://youtu.be/e4M8z1xGTw0?si=g2hkYDpVKreDpYAo", "note": "この曲があえて新しく撮った映像じゃなくてこれまでのアイドルとしてパワーを届けるM!LKの姿ってのがいいですよね。たくさんパワーもらってください！！"}, {"label": "ライブ", "url": "https://youtu.be/YHKqfrkxY8c?si=wyuCvcvcDdebdmx5", "note": "野外フェスがぴったりすぎるんですよね。佐野くんのせーの！って言葉で聴いてる人はボルテージ上がるしほーんとみてて幸せになるのよ。"}]}, {"id": 46, "title": "しおざきわんだーらんど", "artist": "塩﨑太智", "category": "ソロ曲", "colors": ["#00bbf9", "#fee440"], "tags": ["fun", "cute", "cheer", "solo"], "comment": "元気がなくてもだいちゃーーーーーじすれば大丈夫！！！M!LKの元気印だいちゃんがみんなにパワーをくれる最強ソングです。どんな時でも元気いっぱいになれるのでぜひ出来るだけ大きな画面でだいちゃんからのパワー浴びてください。", "videos": [{"label": "MV", "url": "https://youtu.be/kcXKLaLNqww?si=YjfcBaTYYHbTX_ow", "note": "たくさんのペンギンさんに囲まれただいちゃんがひたすら可愛いです。なんか味噌﨑さんも出てきます（？）男性アイドル史上最大級の可愛さをどうぞお楽しみください。"}, {"label": "その他の曲", "url": "https://youtu.be/NQek60FkTUc?si=RvCn-tIp09L5sjPu", "note": "だいちゃんのソロ曲です。なんの曲なんだろうとか考えてはいけません。筋肉の歌です。マッちょちょちょ！"}]}, {"id": 47, "title": "LOVE2000", "artist": "鶴 and 亀", "category": "コラボ", "colors": ["#ff4fa3", "#4cc9f0"], "tags": ["fun", "pop", "cheer", "collab"], "comment": "M!LK山中柔太朗くんと超特急高松アロハくんのコラボ曲。平成の名曲を明るく爽やかにカバーしています。ただただ楽しくなれちゃうし、ニッコニコになれます。おそらくみんなこれまでに一度は聴いたことあるであろうこの曲を令和のイケメンが歌い継いでくれる、こんな素晴らしいことないっすね。私はこれをカラオケで歌って1人M!LKの沼に落とすことに成功しました。", "videos": [{"label": "MV", "url": "https://youtu.be/G1hyl4xgDDI?si=TQL0Z33W2nk5nZG-", "note": "なんでこんなにもどピンクの衣装が似合うのでしょうか。イケメンすぎますね2人とも。メイクやスタイリング全部がめっちゃいい。"}, {"label": "コール動画", "url": "https://youtu.be/H7mLsojygQM?si=H839jKKrqYmhif2Q", "note": "超特急さんが勝手にコール作ってます。完全に修学旅行の学生のノリでほんと面白いです。愛は〜どこからやってくるのでしょう♪ここ！ここ！ここ！ここ！"}]}, {"id": 48, "title": "ランドリー", "artist": "Sakurashimeji", "category": "男性アイドル", "colors": ["#52b788", "#95d5b2"], "tags": ["empathy", "cool", "calm", "male"], "comment": "自分の中にある強がりな気持ちや何かに争う気持ちを高めてくれるような曲です。彪我くんのエレキと雅功くんのやってやっからな！みたいなちょっと捻くれてて、喧嘩腰な歌詞がめっちゃマッチしてて明るくも熱く背中を押してくれます。ランドリーというテーマにちなんで洗濯機の機械音が聞こえてくるのも遊び心があって面白いポイントです。", "videos": [{"label": "MV", "url": "https://youtu.be/WGD91TcKoG4?si=cdjq5RuUHHI4erD5", "note": "メガネの雅功くん大優勝です。ベレー帽の彪我くん大優勝です。ありがとうございます。コインランドリーでいろんな不満に嫉妬に劣等感いろんな持て余したものを洗い流してる2人ってかんじです。めっちゃ好き！ちなみに私の2026年Spotifyで一番聴いたアーティストはSakurashimejiです。"}, {"label": "その他の曲", "url": "https://youtu.be/TIRw0eRWIK8?si=XM5iQPfwQECIXwmr", "note": "「大好きだったあの子を嫌いになって」のリリックビデオです。あえてMVではなくリリックビデオにすることで曲へのイメージを抽象的に表現し、聴く人それぞれが持つ思い出を重ねやすくなっているんです。本当天才だなって。"}]}, {"id": 49, "title": "Concealer", "artist": "SUPER★DRAGON", "category": "男性アイドル", "colors": ["#1b263b", "#778da9"], "tags": ["dark", "cool", "love", "male"], "comment": "いろんな人を傷つけてきたヴィランが本当に愛したい人ができたのに、自分の存在はその人さえも傷つけてしまう悲しい現実みたいな、うまく表現できないんですけど、ジレンマに葛藤してもがきながらただ愛を歌っているような切ない曲です。おしゃれってだけでは片付けられない味わい深い曲です。", "videos": [{"label": "MV", "url": "https://youtu.be/s4stec1zNSc?si=RxRH1Lsc3Uwlw47u", "note": "円卓を囲んでるスパドラさんカッコ良すぎてびっくりしちゃう。語彙力どっかに吹っ飛んでってしまいした。人は美しいもの前にすると記憶飛ぶんですね。"}, {"label": "その他の曲", "url": "https://youtu.be/wHhQenDTMiE?si=0FL9cooVQRH1UC8c", "note": "BUDDiiSのFUMINORIくんが激推ししている曲。私も大好きなんですよ。RPGゲームの世界に入ってしまって、その中で恋した人への健気な恋心を歌った一曲。"}]}, {"id": 50, "title": "Samba de Night Fever", "artist": "ONE N' ONLY", "category": "男性アイドル", "colors": ["#ff5400", "#ffbd00"], "tags": ["fun", "pop", "cheer", "male"], "comment": "令和のチャンカパーナだと私は認識しています。とにかくみんなで騒げる曲です。サンバって日本中を元気にできちゃうんだなって思います。何も考えずにサンバラしましょう。", "videos": [{"label": "MV", "url": "https://youtu.be/dKfRwHimEmo?si=dGvFo_BGf721H8RG", "note": "サンバラの日常での正しい応用方法を教えてくれるMVだと思ってます。サンバラバラバラ"}, {"label": "ダンス", "url": "https://youtu.be/pei8KQluSNo?si=WvbcanGP2OW_ItWw", "note": "ダンプラ動画史上一番うるさいです（褒めてます）ずっと動いているダンスなんですけどずっと喋っててワンエンさんはよく最後まで全力で騒げるな、すげえなって関心するとともになんか自然と体が動いて一緒にサンバラしている自分がいます。"}]}, {"id": 51, "title": "遊戯的反逆ノススメ", "artist": "原因は自分にある。", "category": "男性アイドル", "colors": ["#3c096c", "#9d4edd"], "tags": ["dark", "cool", "strong", "male"], "comment": "世の中や大衆に対してのアンチテーゼを歌うげんじぶさんって本当にかっこいいんです。世界観もクセになるし、他のアイドルにはない魅力も持っていて、でもアイドルらしくキメるとこはキメてくれる。こんなんハマらないわけがない。違うタイプのイケメンが揃ったすんばらしいグループです。", "videos": [{"label": "MV", "url": "https://youtu.be/-kSjzzc-IkQ?si=ptxV1tWd03KL5UWe", "note": "イケメンにメガネは鬼に金棒。こんなんかっこいいに決まってますやん。スーツ似合いすぎやし、カチッとしたスタイルと治安の悪さが混ざったげんじぶは最高の芸術作品なんでねルーブル美術館にでも飾って頂きたいものです（？）"}, {"label": "ライブ", "url": "https://youtu.be/bLTgmD9UgD4?si=h4fxu11ijknlga7A", "note": "このライブ映像の大倉空人くんの本気の煽りを見てもらうためにこの曲を選曲した節があります。本当にかっこいいんですよ。あとゲンジブさんはやっぱり武藤潤くんの歌声が軸だと思ってて、それが最大限に生かされてるし、小泉光咲先生の天使のような歌声も危険な空気感のこの曲のスパイスになっているんですね。この世界観の全てが引き込まれるのでぜひ見てください。"}]}, {"id": 52, "title": "Brightness", "artist": "BUDDiiS", "category": "男性アイドル", "colors": ["#ffd166", "#06d6a0"], "tags": ["cheer", "pop", "empathy", "male"], "comment": "サビの「みんな違ってみんないいよね生まれた時からwe are so special」って歌詞が好きすぎます。どんな自分もポップに肯定してくれる太陽みたいな曲です。", "videos": [{"label": "ライブ", "url": "https://youtu.be/4Jsu4VZSUts?si=Ide8HzT2YCRG-daq", "note": "とにかくメンバーみんなが楽しそうで幸せな気持ちになります。はしゃいでいるBUDDiiSからしか得られない栄養があるんです！！"}, {"label": "その他の曲", "url": "https://youtu.be/7tJFignm00o?si=2tXBnbLWaEuoX4HL", "note": "BUDDiiS初見ですって方はとりあえず「キミは都市伝説」を聴きましょう。一回聴くと止まらなくなるかっぱえびせん曲なのでご注意。"}]}, {"id": 53, "title": "LOVEだね", "artist": "ICEx", "category": "男性アイドル", "colors": ["#48cae4", "#ffafcc"], "tags": ["cute", "pop", "fun", "male"], "comment": "メンバーと一緒に「LOVEだね！」っていうのがとにかく楽しすぎるので選びました。爽やかさとポップさが融合してて今の彼らだからこそできるパフォーマンスだなって思います。テンションをあげたい時はこれっしょ！！", "videos": [{"label": "ライブ", "url": "https://youtu.be/GCW0WYCOe7w?si=oOw2qVsyKHrZrdJE", "note": "この日本にこんなに可愛いお兄さん方がいらっしゃったのねええええええって感動します。"}, {"label": "その他の曲", "url": "https://youtu.be/Y2QEawZsXPs?si=XtFbRAnESncfe8n6", "note": "「恋ソーダ」以上に青春×恋の甘酸っぱさを感じられる曲はないです。可愛さとかっこよさがここに”んぎゅう”ってなってます。"}]}, {"id": 54, "title": "Love Me Madly", "artist": "Lienel", "category": "男性アイドル", "colors": ["#6a040f", "#9d0208"], "tags": ["dark", "love", "cool", "male"], "comment": "イケメンが歌う激重ラブソングでございます。こんなんなんぼあってもええですからね。君の全部が僕になりますようにってずっと呪いみたいなんかけられる曲なんですけど、これを若い青年たちが歌うことで危うさがあって、よりこの曲の狂気的な空気感が増しているんですね。普段はカレーカレーとかパラリラパラリラ、ダバダダバダ、いうてる彼らですが（何もわからない人からすれば謎すぎますねぜひ調べてください）、罪と罰とかこの曲みたいな重めの歌がすごいLienelさん似合うんです。一回聴いたらトリコになるのでぜひどうぞ。あ、あと武田創世くんの歌い出しがめっちゃ好きなので注目して欲しいい！！", "videos": [{"label": "MV", "url": "https://youtu.be/i43GUWCq9c4?si=a7pO8ID3DWdnCFc6", "note": "水も滴るいい男とは彼らのことです。びしゃびしゃになってます。あと今のLienel知ってる人からすれば、君らただでさえ若いんやからこんなんもう赤ちゃんやんってなります。"}, {"label": "ライブ", "url": "https://youtu.be/hNA6fHFNvoY?si=swUkWHBypvZqn7SD", "note": "EBiDAN THE LIVEっていう年に一度のEBiDANみんなで集まってするライブがあるんですけど、そこでシャッフル企画ってのがありましてメンバーや曲をごちゃ混ぜにする企画なんです。それでいろんなグループのLienelからすればいろんな先輩方がかっこよく歌い上げてくれています。ピンクの森田璃空くんはLienelの子なんですけど、先輩に囲まれながら頑張ってます。個人的にM!LKの吉田仁人くんがこの曲を歌ってくれたこと嬉しすぎて、この映像の吉田仁人くんの魅力で5時間は語れます。"}]}, {"id": 55, "title": "はつ恋ONDO", "artist": "iiONDO", "category": "男性アイドル", "colors": ["#ff758f", "#ffbf69"], "tags": ["cute", "love", "fun", "male"], "comment": "好き！好き！好き〜とキャッチーなメロディーとめちゃくちゃ若々しい歌声に聴くもの全てが笑顔になれます。初恋のドキドキやドタバタもこの曲に詰まってます。みなさん三戸くんと一緒に「キミのせいで」って言いましょう。", "videos": [{"label": "MV", "url": "https://youtu.be/tH0adwJNNRc?si=wpsCrvGnXrYiVJhu", "note": "私はこのMVから着想を得て進級制作で銭湯に通い詰めました。何が何に繋がるかわかりませんね。みててあったかい気持ちになります。寒い冬にどうぞ。"}, {"label": "Yes!東京", "url": "https://youtu.be/aJ5RcOB--Uk?si=hRi0SJctblo8Mtim", "note": "EBiDANの新星たちがフレッシュに踊ってます。みんな楽しそうに踊っててこっちまで元気になれます。特に畑くんが楽しそうで一瞬で推しになりました。まさか年下を推す日が来るなんて！！"}]}, {"id": 56, "title": "Yes!東京", "artist": "EBiDAN", "category": "コラボ", "colors": ["#00a6fb", "#ffbe0b"], "tags": ["fun", "cheer", "pop", "collab"], "comment": "2026年日本中を元気にした一曲。よく考えたらYes!東京って意味はわからないんですけど、「オレに夢中なきみが好き」ってアイドルに言ってもらえるの幸せすぎるのでなんでもいっかってかんじです。みなさんも一緒に踊りましょおおおおおお。", "videos": [{"label": "MV", "url": "https://youtu.be/KsHKaP50FBE?si=_xOYMs7NAyQZuuev", "note": "空飛んだり、巨大化したり、高速移動したり、エビパン燃やしたり、凍らせたりしてます。世界観はぶっ飛んでいますがとにかくお祭り気分で楽しめるMVです。"}, {"label": "メンバー紹介", "url": "https://youtu.be/dMmEV3vIm-U?si=mRe8kHrnGgHDQYEO", "note": "1時間超えのメンバー紹介が公式から出ています。運営さんのアツい愛を感じたので紹介しておきます。"}]}, {"id": 57, "title": "両片想い", "artist": "DXTEEN", "category": "男性アイドル", "colors": ["#72efdd", "#4ea8de"], "tags": ["love", "cute", "emotional", "male"], "comment": "イントロから恋する心臓の鼓動のようなビートが刻まれる爽やかな恋愛ソング！近づきそうで近づけないそんな付き合う前の一番楽しい時間の絶妙な距離感を歌った一曲です。", "videos": [{"label": "MV", "url": "https://youtu.be/esiaDnFotXQ?si=WenWjzotUMeVAFjm", "note": "曲の世界をそのまま映像にしたような学校での片想いを描いた爽やかなMV。"}, {"label": "その他の曲", "url": "https://youtu.be/h-9UTQz-co0?si=eV-oQOHPA6zOjYO8", "note": "「両片想い」のあと「相思相愛」になった2人の今と未来を歌った曲です。この先どうなっていくかわからない不安感と確かな好きという気持ちへの真っ直ぐな想いどちらも感じられるメロディーに胸がぎゅってなります。"}]}, {"id": 58, "title": "愛愛愛なんて", "artist": "龍宮城", "category": "男性アイドル", "colors": ["#2b2d42", "#d90429"], "tags": ["cool", "fun", "strong", "male"], "comment": "わっしょい！ソレソレ！とお祭りのような掛け声に日本人は遺伝子レベルで盛り上がることができます。サビの「愛愛愛なんて」ってとこも一回聴いたら耳から離れません。とにかくクセになる一曲です。", "videos": [{"label": "ライブ", "url": "https://youtu.be/J1cVrKcjeDU?si=LPoPXxQgmcC-iy_5", "note": "なんでこんなにも激しくキレキレのダンスしながら歌えるんですかね。不思議で仕方がないです。まじかっこいい。"}, {"label": "YouTube企画", "url": "https://youtu.be/FphxK8ZLVzg?si=ITY3jvUhyH6TS9oO", "note": "みんなで愛愛愛なんてを被らずに歌いきるゲームやってます。タケノコニョッキみたいなことですね。結構このゲームうまくいかないとメンタルにくるはずなんですけどみんなずっと楽しそうなんですよね。なんとも心が和みます。"}]}, {"id": 59, "title": "IT'S SHOWTIME", "artist": "GENIC", "category": "男女混合", "colors": ["#b5179e", "#f72585"], "tags": ["cool", "pop", "fun", "mixed"], "comment": "聴いてるだけで華やかな気持ちになれるミュージカルのような一曲です。これを流すだけでその場がパッと明るくなるんです。", "videos": [{"label": "MV", "url": "https://youtu.be/dCaOlViGLkQ?si=TpyRVTaFC0PxwlGw", "note": "美男美女が一気に拝むことができる大変ありがたいMVです。みなさんセンターマイクと赤いドレスやスーツが似合いすぎているんです。まじで美の暴力。"}, {"label": "その他の曲", "url": "https://youtu.be/17NBPoc78oM?si=6neRePPWgqrjfuy1", "note": "＝LOVEの「絶対アイドル辞めないで」これがGENICと何の関係が？って思いますよね。実はGENICのメンバーの小池竜暉くんが菊池博人さんと一緒にこの曲を作曲したんです。いや、天才か！！"}]}, {"id": 60, "title": "物語はここから", "artist": "ONE LOVE ONE HEART", "category": "男女混合", "colors": ["#0096c7", "#ff6b6b"], "tags": ["cheer", "emotional", "strong", "mixed"], "comment": "みんなのフレッシュで伸びやかな歌声が特徴です。「何千何百回どんなに言われたってこの先に続きがある」全ての挑戦する人の背中を押してくれて、一緒に駆け抜けてくれる一曲になっています。", "videos": [{"label": "MV", "url": "https://youtu.be/OJ6JJDO6Qks?si=rIn8pv6lqKRh7-l0", "note": "男女混合グループだからこそ味わえるいろんな友情や愛の形があっていつも見入っちゃうんですよね。ラブワンの制服みたいなみんなの今の若々しさを活かした衣装も好きなんですよ。"}, {"label": "その他の曲", "url": "https://youtu.be/vUeXSrCbCQs?si=r5IJcCUDD0PhAvo2", "note": "実は私がラブワンにハマったのはこの曲がきっかけです。元々ラブワンでやっていたミュージカルの劇中歌なんですけど、10代の心の叫びみたいなものがここに詰まっていて、それを心を込めて歌ってくれているのが刺さるのでぜひ聴いてみてください。"}]}];
+
+    const QUESTIONS = [
+      {
+        q: "いまのあなたの気分に一番近いのは？",
+        options: [
+          { text: "とにかく明るく元気になりたい！", tags: ["cheer", "pop", "fun"] },
+          { text: "自分の心にそっと寄り添ってほしい", tags: ["calm", "empathy", "emotional"] },
+          { text: "モヤモヤを吹き飛ばして強気になりたい", tags: ["cool", "strong", "dark"] },
+          { text: "キラキラしたもの・可愛いものに癒やされたい", tags: ["cute", "love", "pop"] }
+        ]
+      },
+      {
+        q: "どんな曲を聴くことが多い？",
+        options: [
+          { text: "女性アイドル", tags: ["female", "female", "female", "female", "female"] },
+          { text: "男性アイドル", tags: ["male", "male", "male", "male", "male"] },
+          { text: "ソロ曲・ユニット・コラボ曲", tags: ["solo", "solo", "solo", "solo", "solo", "collab", "collab", "collab", "collab", "collab", "mixed", "mixed", "mixed", "mixed", "mixed"] },
+          { text: "こだわりなし！いい曲なら何でも", tags: ["pop", "cheer"] }
+        ]
+      },
+      {
+        q: "曲を選ぶとき、ついつい惹かれるのは？",
+        options: [
+          { text: "まっすぐ背中を押してくれる歌詞", tags: ["cheer", "message", "emotional"] },
+          { text: "癖になるメロディーやコール・盛り上がり", tags: ["fun", "pop"] },
+          { text: "世界観が濃くて、ちょっとダークでかっこいい曲", tags: ["dark", "cool"] },
+          { text: "恋心や「好き！」の気持ちが溢れる曲", tags: ["love", "cute"] }
+        ]
+      },
+      {
+        q: "落ち込んだときの回復方法は？",
+        options: [
+          { text: "何も考えずに笑ったり、体を動かす", tags: ["fun", "cheer"] },
+          { text: "ひとりで静かに音楽に浸る", tags: ["calm", "emotional"] },
+          { text: "「自分って最強！」と肯定してもらう", tags: ["strong", "cute", "empathy"] },
+          { text: "ドラマや物語の世界に入り込む", tags: ["dark", "message"] }
+        ]
+      },
+      {
+        q: "休日の過ごし方としてしっくりくるのは？",
+        options: [
+          { text: "友達とワイワイお出かけ・カラオケ", tags: ["fun", "pop"] },
+          { text: "カフェや部屋でマイペースにのんびり", tags: ["calm", "empathy"] },
+          { text: "新しいことに挑戦したり、自分を磨く", tags: ["strong", "cheer"] },
+          { text: "好きなコンテンツや推しにどっぷり浸る", tags: ["love", "cute"] }
+        ]
+      },
+      {
+        q: "2027年、どんな1年にしたい？",
+        options: [
+          { text: "笑顔あふれるハッピーな1年", tags: ["cheer", "pop", "fun"] },
+          { text: "自分らしさを大事にできる1年", tags: ["empathy", "message", "strong"] },
+          { text: "新しい自分に出会える刺激的な1年", tags: ["cool", "dark"] },
+          { text: "ときめきをたくさん見つける1年", tags: ["cute", "love"] }
+        ]
+      },
+      {
+        q: "グッとくるパフォーマンスの瞬間は？",
+        options: [
+          { text: "会場全体がひとつになるコールや掛け声", tags: ["fun", "cheer"] },
+          { text: "心が震えるような生歌や表情", tags: ["emotional", "message"] },
+          { text: "バチバチに揃ったキレキレのダンス", tags: ["cool", "strong"] },
+          { text: "カメラ目線のキュンとする笑顔", tags: ["cute", "love"] }
+        ]
+      },
+      {
+        q: "あなたの性格に近いのは？",
+        options: [
+          { text: "みんなを盛り上げるムードメーカー", tags: ["fun", "pop"] },
+          { text: "いろいろ考えすぎてしまう繊細さん", tags: ["empathy", "calm", "emotional"] },
+          { text: "我が道を行くマイペース・自立型", tags: ["strong", "cool"] },
+          { text: "好きになったら一直線なタイプ", tags: ["love", "cute"] }
+        ]
+      },
+      {
+        q: "ライブに行くなら、どんなステージが好き？",
+        options: [
+          { text: "王道アイドル感たっぷりのキラキラステージ", tags: ["cute", "classic", "pop"] },
+          { text: "バンドやロック調の熱いパフォーマンス", tags: ["strong", "cool"] },
+          { text: "演出やストーリー性の高い世界観重視", tags: ["dark", "emotional"] },
+          { text: "お祭りみたいに大騒ぎできるライブ", tags: ["fun", "cheer"] }
+        ]
+      },
+      {
+        q: "いまのあなたにしっくりくる“曲の空気感”は？",
+        options: [
+          { text: "王道でキラキラ、ザ・アイドルな空気感", tags: ["cute", "classic", "pop"] },
+          { text: "思わず体が動く、お祭りみたいに賑やかな空気感", tags: ["fun", "cheer", "pop"] },
+          { text: "ちょっと大人っぽくて、世界観に浸れる空気感", tags: ["dark", "cool", "strong"] },
+          { text: "歌詞がじんわり心に染みる、エモくて温かい空気感", tags: ["emotional", "empathy", "calm"] }
+        ]
+      }
+    ];
+
+    const CATEGORIES = ["すべて", "女性アイドル", "男性アイドル", "男女混合", "ソロ曲", "コラボ"];
+    let currentQ = 0;
+    let answers = [];
+    let currentFilter = "すべて";
+    let loadingTimer = null;
+
+    function goScreen(id) {
+      document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
+      const target = document.getElementById(id);
+      if (target) {
+        target.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function startQuiz() {
+      currentQ = 0;
+      answers = [];
+      renderQuestion();
+      goScreen('screen-quiz');
+    }
+
+    function renderQuestion() {
+      const item = QUESTIONS[currentQ];
+      const num = currentQ + 1;
+      document.getElementById('quiz-step-text').textContent = `Q${num} / ${QUESTIONS.length}`;
+      const pct = Math.round((num / QUESTIONS.length) * 100);
+      document.getElementById('quiz-percent-text').textContent = `${pct}%`;
+      document.getElementById('quiz-progress-fill').style.width = `${pct}%`;
+      document.getElementById('quiz-question').textContent = item.q;
+      document.getElementById('quiz-back-btn').style.visibility = currentQ === 0 ? 'hidden' : 'visible';
+
+      const optWrap = document.getElementById('quiz-options');
+      optWrap.innerHTML = '';
+      item.options.forEach((opt) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.textContent = opt.text;
+        btn.onclick = () => {
+          answers[currentQ] = opt.tags;
+          if (currentQ < QUESTIONS.length - 1) {
+            currentQ++;
+            renderQuestion();
+          } else {
+            startLoading();
+          }
+        };
+        optWrap.appendChild(btn);
+      });
+    }
+
+    function prevQuestion() {
+      if (currentQ > 0) {
+        currentQ--;
+        renderQuestion();
+      }
+    }
+
+    function startLoading() {
+      goScreen('screen-loading');
+      if (loadingTimer) clearInterval(loadingTimer);
+      let count = 0;
+      const countEl = document.getElementById('loading-count');
+      countEl.textContent = '0%';
+      // ゆったり読めるように約6.5秒かけて0%→100%へカウントアップ
+      loadingTimer = setInterval(() => {
+        count += 1;
+        countEl.textContent = `${count}%`;
+        if (count >= 100) {
+          clearInterval(loadingTimer);
+          const picked = pickSong();
+          setTimeout(() => showResult(picked), 350);
+        }
+      }, 65);
+    }
+
+    function pickSong() {
+      const scoreMap = {};
+      answers.flat().forEach(tag => {
+        scoreMap[tag] = (scoreMap[tag] || 0) + 1;
+      });
+
+      let bestScore = -1;
+      let candidates = [];
+      SONGS.forEach(song => {
+        let s = 0;
+        song.tags.forEach(t => {
+          if (scoreMap[t]) s += scoreMap[t];
+        });
+        if (s > bestScore) {
+          bestScore = s;
+          candidates = [song];
+        } else if (s === bestScore) {
+          candidates.push(song);
+        }
+      });
+      return candidates[Math.floor(Math.random() * candidates.length)] || SONGS[0];
+    }
+
+    function showResult(song) {
+      const hero = document.getElementById('result-hero');
+      hero.style.background = `linear-gradient(135deg, ${song.colors[0]}, ${song.colors[1]})`;
+      document.documentElement.style.setProperty('--accent', song.colors[0]);
+
+      document.getElementById('result-category').textContent = song.category;
+      document.getElementById('result-title').textContent = song.title;
+      document.getElementById('result-artist').textContent = song.artist;
+      document.getElementById('result-comment').textContent = song.comment;
+
+      const vWrap = document.getElementById('result-videos');
+      vWrap.innerHTML = '';
+      song.videos.forEach(v => {
+        const card = document.createElement('div');
+        card.className = 'video-card';
+        const label = document.createElement('span');
+        label.className = 'video-label';
+        label.textContent = v.label;
+
+        const note = document.createElement('p');
+        note.className = 'video-note';
+        note.textContent = v.note;
+
+        const link = document.createElement('a');
+        link.className = 'video-link';
+        link.href = v.url;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = 'YouTubeで観る ↗';
+
+        card.appendChild(label);
+        card.appendChild(note);
+        card.appendChild(link);
+        vWrap.appendChild(card);
+      });
+
+      goScreen('screen-result');
+    }
+
+    function openCatalog() {
+      renderFilters();
+      renderCatalog();
+      goScreen('screen-catalog');
+    }
+
+    function renderFilters() {
+      const row = document.getElementById('filter-row');
+      row.innerHTML = '';
+      CATEGORIES.forEach(cat => {
+        const btn = document.createElement('button');
+        btn.className = 'filter-btn' + (currentFilter === cat ? ' active' : '');
+        btn.textContent = cat;
+        btn.onclick = () => {
+          currentFilter = cat;
+          renderFilters();
+          renderCatalog();
+        };
+        row.appendChild(btn);
+      });
+    }
+
+    function renderCatalog() {
+      const grid = document.getElementById('catalog-grid');
+      grid.innerHTML = '';
+      const filtered = currentFilter === 'すべて'
+        ? SONGS
+        : SONGS.filter(s => s.category === currentFilter);
+
+      filtered.forEach(song => {
+        const item = document.createElement('button');
+        item.className = 'catalog-item';
+        item.style.setProperty('--item-color', song.colors[0]);
+        item.onclick = () => showResult(song);
+
+        const cat = document.createElement('div');
+        cat.className = 'catalog-item-cat';
+        cat.textContent = song.category;
+
+        const title = document.createElement('div');
+        title.className = 'catalog-item-title';
+        title.textContent = song.title;
+
+        const artist = document.createElement('div');
+        artist.className = 'catalog-item-artist';
+        artist.textContent = song.artist;
+
+        item.appendChild(cat);
+        item.appendChild(title);
+        item.appendChild(artist);
+        grid.appendChild(item);
+      });
+    }
+  </script>
+</body>
+</html>
