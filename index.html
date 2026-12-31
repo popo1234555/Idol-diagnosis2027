@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <style>
     :root {
       --bg-paper: #fff9fc;
@@ -684,6 +685,85 @@
       transform: translateY(-1px);
     }
 
+    /* Share & Save section */
+    .share-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    @media (min-width: 520px) {
+      .share-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .share-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 999px;
+      border: none;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.15s ease, opacity 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .share-btn:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .share-btn:active {
+      transform: scale(0.98);
+    }
+
+    .share-btn-save {
+      background: linear-gradient(135deg, #ff4fa3 0%, #ff7b54 100%);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(255, 79, 163, 0.26);
+    }
+
+    .share-btn-x {
+      background: #14171a;
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(20, 23, 26, 0.18);
+    }
+
+    .share-btn-line {
+      background: #06C755;
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(6, 199, 85, 0.24);
+    }
+
+    .share-btn-insta {
+      background: linear-gradient(135deg, #833ab4 0%, #fd1d1d 50%, #fcb045 100%);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(253, 29, 29, 0.24);
+    }
+
+    .share-toast {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #c22575;
+      min-height: 1.2em;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .share-toast.show {
+      opacity: 1;
+    }
+
     /* Catalog screen */
     #screen-catalog {
       justify-content: flex-start;
@@ -882,6 +962,25 @@
         <div id="result-videos" class="video-list"></div>
       </div>
 
+      <div class="liner-section">
+        <div class="section-label">結果をシェア・保存する</div>
+        <div class="share-grid">
+          <button id="btn-save-image" class="share-btn share-btn-save" onclick="saveResultImage()">
+            📸 結果の画像を保存
+          </button>
+          <a id="btn-share-x" class="share-btn share-btn-x" href="#" target="_blank" rel="noopener noreferrer">
+            𝕏 でシェア
+          </a>
+          <a id="btn-share-line" class="share-btn share-btn-line" href="#" target="_blank" rel="noopener noreferrer">
+            LINEで送る
+          </a>
+          <button id="btn-share-insta" class="share-btn share-btn-insta" onclick="shareToInstagram()">
+            Instagramでシェア
+          </button>
+        </div>
+        <p id="share-toast" class="share-toast" aria-live="polite"></p>
+      </div>
+
       <div class="btn-row">
         <button class="btn btn-primary" onclick="startQuiz()">もう一度診断する</button>
         <button class="btn btn-secondary" onclick="openCatalog()">他の曲も見てみる</button>
@@ -1026,10 +1125,13 @@
     ];
 
     const CATEGORIES = ["すべて", "女性アイドル", "男性アイドル", "男女混合", "ソロ曲", "コラボ"];
+    const SITE_URL = "https://popo1234555.github.io/Idol-diagnosis2027/";
     let currentQ = 0;
     let answers = [];
     let currentFilter = "すべて";
     let loadingTimer = null;
+    let currentSong = null;
+    let toastTimer = null;
 
     function goScreen(id) {
       document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
@@ -1121,10 +1223,16 @@
           candidates.push(song);
         }
       });
+
       return candidates[Math.floor(Math.random() * candidates.length)] || SONGS[0];
     }
 
+    function getShareText(song) {
+      return `2027年あなたに聴いて欲しいアイドルソング診断の結果は…\n『${song.title}』/${song.artist}でした！\n\nあなたも診断してみよう\n${SITE_URL}\n\n#アイドルソング診断2027`;
+    }
+
     function showResult(song) {
+      currentSong = song;
       const hero = document.getElementById('result-hero');
       hero.style.background = `linear-gradient(135deg, ${song.colors[0]}, ${song.colors[1]})`;
       document.documentElement.style.setProperty('--accent', song.colors[0]);
@@ -1133,6 +1241,16 @@
       document.getElementById('result-title').textContent = song.title;
       document.getElementById('result-artist').textContent = song.artist;
       document.getElementById('result-comment').textContent = song.comment;
+
+      const shareText = getShareText(song);
+      const xBtn = document.getElementById('btn-share-x');
+      if (xBtn) {
+        xBtn.href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}`;
+      }
+      const lineBtn = document.getElementById('btn-share-line');
+      if (lineBtn) {
+        lineBtn.href = `https://line.me/R/msg/text/?${encodeURIComponent(shareText)}`;
+      }
 
       const vWrap = document.getElementById('result-videos');
       vWrap.innerHTML = '';
@@ -1161,6 +1279,70 @@
       });
 
       goScreen('screen-result');
+    }
+
+    function showShareToast(msg) {
+      const toast = document.getElementById('share-toast');
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2600);
+    }
+
+    function saveResultImage() {
+      const hero = document.getElementById('result-hero');
+      const saveBtn = document.getElementById('btn-save-image');
+      if (!hero || typeof html2canvas === 'undefined') {
+        showShareToast('画像の保存準備ができませんでした');
+        return;
+      }
+      const originalText = saveBtn.textContent;
+      saveBtn.disabled = true;
+      saveBtn.textContent = '画像を作成中...';
+
+      html2canvas(hero, {
+        scale: 2,
+        useCORS: true,
+        backgroundColor: null
+      }).then(canvas => {
+        const link = document.createElement('a');
+        const safeTitle = (currentSong ? currentSong.title : 'result').replace(/[\\/:*?"<>|]/g, '_');
+        link.download = `idol_diagnosis_2027_${safeTitle}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+        showShareToast('画像を保存しました！ストーリーズなどでシェアしてね');
+      }).catch(() => {
+        showShareToast('画像の保存に失敗しました');
+      }).finally(() => {
+        saveBtn.disabled = false;
+        saveBtn.textContent = originalText;
+      });
+    }
+
+    function shareToInstagram() {
+      if (!currentSong) return;
+      const shareText = getShareText(currentSong);
+      const textArea = document.createElement('textarea');
+      textArea.value = shareText;
+      textArea.style.position = 'fixed';
+      textArea.style.opacity = '0';
+      document.body.appendChild(textArea);
+      textArea.focus();
+      textArea.select();
+      try {
+        document.execCommand('copy');
+        showShareToast('結果の文章をコピーしました！Instagramに貼り付けてシェアしてね');
+      } catch (e) {
+        showShareToast('文章のコピーに失敗しました');
+      }
+      document.body.removeChild(textArea);
+
+      setTimeout(() => {
+        window.open('https://www.instagram.com/', '_blank', 'noopener,noreferrer');
+      }, 600);
     }
 
     function openCatalog() {
